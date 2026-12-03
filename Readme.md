@@ -187,4 +187,4 @@ Product and banner photos are from [Unsplash](https://unsplash.com) and [Pexels]
 
 ---
 
-© 2026 Mariam Dolly Manskhanu. Built as a capstone project for the Ruqayyah Foundation Web Development course.
+© 2026 Mariam Dolly Mans-Khanu. Built as a capstone project for the Ruqayyah Foundation Web Development course.
