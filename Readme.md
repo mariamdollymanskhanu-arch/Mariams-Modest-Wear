@@ -10,7 +10,7 @@ This is my capstone project for the Ruqayyah Foundation Web Development course (
 | --- | --- |
 | **Developer** | Mariam Dolly Mans-Khanu |
 | **Live website** | *Coming in Milestone 11 (Deploy & QA)*, e.g. `https://mariams-modest-wear.vercel.app` |
-| **GitHub repository** | https://github.com/mariamdollymanskhanu-arch/MAM-MODEST-WEAR |
+| **GitHub repository** | https://github.com/mariamdollymanskhanu-arch/Mariam's Modest Wear |
 | **Status** | In progress: Milestone 3 of 12 completed |
 
 ---
