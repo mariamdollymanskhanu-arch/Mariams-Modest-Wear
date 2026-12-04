@@ -1,0 +1,407 @@
+/* =========================================================
+   Mariam's Modest Wear: style.css
+   Milestone 4: Visual identity (colours, fonts, spacing)
+   Layout (Flexbox, Grid, media queries) is added in Milestone 5
+   ========================================================= */
+
+
+/* ---------- 1. BRAND COLOURS & SETTINGS (CSS variables) ----------
+   We store our colours once here and reuse them everywhere.
+   To change the gold on the whole site, we only change one line. */
+:root {
+  --ivory: #F7F2EA;      /* page background */
+  --cocoa: #4A3A32;      /* main text, buttons, footer */
+  --gold: #B08D57;       /* accent: small headings, borders, hovers */
+  --sand: #EDE4D8;       /* cards and section backgrounds */
+  --white: #FFFFFF;
+
+  --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Jost', 'Segoe UI', Arial, sans-serif;
+
+  --space-section: 80px; /* space between sections */
+  --radius: 6px;         /* soft rounded corners */
+}
+
+
+/* ---------- 2. BASE STYLES ---------- */
+
+/* Makes width include padding and border, so sizes are predictable */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--ivory);
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;      /* comfortable, readable spacing between lines */
+}
+
+/* Images never overflow their container */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ---------- 3. HEADINGS & TEXT ---------- */
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 16px;
+}
+
+h1 {
+  font-size: 3.2rem;
+}
+
+h2 {
+  font-size: 2.4rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+p {
+  margin: 0 0 16px;
+}
+
+/* Small gold label above headings, e.g. "HANDPICKED BY MARIAM" */
+.eyebrow {
+  color: var(--gold);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.tagline {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+
+.price {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--cocoa);
+}
+
+
+/* ---------- 4. LINKS ---------- */
+a {
+  color: var(--cocoa);
+  text-decoration-color: var(--gold);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--gold);
+}
+
+/* Clear outline when using the keyboard (Tab key) for accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+/* ---------- 5. BUTTONS ---------- */
+.btn {
+  display: inline-block;
+  background-color: var(--cocoa);
+  color: var(--ivory);
+  border: 2px solid var(--cocoa);
+  border-radius: var(--radius);
+  padding: 14px 32px;
+  margin: 8px 8px 8px 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+/* Second button style: outline only */
+.btn-outline {
+  background-color: transparent;
+  color: var(--cocoa);
+}
+
+
+/* ---------- 6. ANNOUNCEMENT BAR ---------- */
+.announcement {
+  background-color: var(--cocoa);
+  color: var(--ivory);
+  text-align: center;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  padding: 10px 16px;
+}
+
+.announcement p {
+  margin: 0;
+}
+
+
+/* ---------- 7. HEADER & NAVIGATION ---------- */
+.site-header {
+  background-color: var(--ivory);
+  border-bottom: 1px solid var(--sand);
+  padding: 16px 24px;
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--cocoa);
+}
+
+/* The round "M" monogram */
+.logo-circle {
+  display: inline-block;
+  width: 52px;
+  height: 52px;
+  line-height: 50px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.7rem;
+  color: var(--gold);
+  margin-right: 10px;
+}
+
+.logo-text {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.logo-text small {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+
+/* ---------- 8. SECTIONS: consistent spacing ---------- */
+section {
+  padding: var(--space-section) 24px;
+}
+
+/* Alternate background so sections are easy to tell apart */
+.signature,
+.reviews,
+.order {
+  background-color: var(--sand);
+}
+
+
+/* ---------- 9. HERO ---------- */
+.hero h1 {
+  font-size: 3.6rem;
+}
+
+.hero-img {
+  border-radius: var(--radius);
+  margin-top: 24px;
+}
+
+
+/* ---------- 10. PRODUCT CARDS & OCCASION TILES ---------- */
+.product-card {
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 3 / 4;   /* every product photo has the same shape */
+  object-fit: cover;     /* fills the box without stretching the photo */
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  background-color: var(--sand); /* shows while the photo loads */
+}
+
+.occasion-tile {
+  display: block;
+  text-decoration: none;
+  margin-bottom: 24px;
+}
+
+.occasion-tile img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background-color: var(--sand);
+}
+
+.occasion-tile h3 {
+  margin-top: 12px;
+}
+
+
+/* ---------- 11. ABOUT & HOW TO ORDER ---------- */
+.about img {
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+
+.value h3 {
+  color: var(--gold);
+  font-size: 1.3rem;
+}
+
+.steps li,
+.order ul li {
+  margin-bottom: 10px;
+}
+
+
+/* ---------- 12. FORMS ---------- */
+.contact-form,
+.review-form {
+  background-color: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-top: 24px;
+}
+
+label,
+legend {
+  display: block;
+  font-weight: 500;
+  margin: 16px 0 6px;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #CFC4B6;
+  border-radius: var(--radius);
+  background-color: var(--ivory);
+  color: var(--cocoa);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--gold);
+}
+
+/* Star rating group */
+.star-rating {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+.star-rating label {
+  display: inline-block;
+  font-weight: 400;
+  margin: 0 16px 0 4px;
+}
+
+/* Message shown after submitting a form (used in Milestone 7) */
+.form-status {
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+address {
+  font-style: normal;  /* browsers make <address> italic by default */
+}
+
+
+/* ---------- 13. FOOTER ---------- */
+.site-footer {
+  background-color: var(--cocoa);
+  color: var(--sand);
+  text-align: center;
+  padding: 48px 24px;
+  font-size: 0.9rem;
+}
+
+.site-footer a {
+  color: var(--sand);
+}
+
+.site-footer a:hover {
+  color: var(--gold);
+}
+
+.footer-brand strong {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  color: var(--ivory);
+}
+
+
+/* ---------- 14. FLOATING WHATSAPP BUTTON ---------- */
+.whatsapp-float {
+  position: fixed;       /* stays in place while you scroll */
+  right: 20px;
+  bottom: 20px;
+  background-color: #1F7A4D;  /* WhatsApp-style green */
+  color: var(--white);
+  padding: 14px 20px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-weight: 500;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  z-index: 100;          /* sits on top of everything else */
+}
+
+.whatsapp-float:hover {
+  background-color: var(--cocoa);
+  color: var(--white);
+}
