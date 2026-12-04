@@ -279,9 +279,11 @@ section {
   margin: 0 auto 48px;
 }
 
+/* Alternate ivory and sand backgrounds so each section stands apart */
 .signature,
+.collection,
 .reviews,
-.order {
+.contact {
   background-color: var(--sand);
 }
 
@@ -490,7 +492,21 @@ section {
 }
 
 
-/* ---------- 15. CUSTOMER CARE (fold-open panels) ---------- */
+/* ---------- 15. CUSTOMER CARE (how to order + fold-open panels) ---------- */
+.how-to-order {
+  margin-bottom: 56px;
+}
+
+.care-subtitle {
+  text-align: center;
+  font-size: 1.9rem;
+  margin-bottom: 28px;
+}
+
+.steps li {
+  border: 1px solid var(--sand);
+}
+
 .care-list {
   max-width: 800px;
   margin: 0 auto;
