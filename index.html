@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Tells the browser which characters to use (supports ₦, é, ✓ etc.) -->
   <meta charset="UTF-8">
-  <!-- Makes the page fit phone screens instead of looking zoomed out -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- The text shown on the browser tab and in Google results -->
   <title>Mariam's Modest Wear | Elegant Modest Fashion in Freetown</title>
 </head>
 <body>
@@ -15,173 +12,227 @@
     <p>Delivery across Sierra Leone · Pickup in Freetown · Orange Money &amp; Afrimoney accepted</p>
   </div>
 
-  <!-- ===== TOP BAR: logo + navigation (becomes <header> + <nav> in Milestone 3) ===== -->
-  <div class="site-header">
-    <a href="#home" class="logo">
+  <!-- ===== HEADER: logo + main navigation ===== -->
+  <header class="site-header">
+    <a href="#home" class="logo" aria-label="Mariam's Modest Wear, back to top">
       <span class="logo-circle">M</span>
       <span class="logo-text">Mariam's <small>Modest Wear</small></span>
     </a>
 
-    <div class="nav-links">
-      <a href="#signature">Signature Edit</a>
-      <a href="#occasions">Occasions</a>
-      <a href="#collection">Collection</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#about">About</a>
-      <a href="#order">How to Order</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="#signature">Signature Edit</a></li>
+        <li><a href="#occasions">Occasions</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#order">How to Order</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-  <!-- ===== MAIN CONTENT (wrapped in <main> in Milestone 3) ===== -->
-  <div class="page-content">
+  <!-- ===== MAIN: the content that is unique to this page ===== -->
+  <main>
 
     <!-- 1. HERO -->
-    <div id="home" class="hero">
-      <p class="eyebrow">Welcome to</p>
-      <h1>Mariam's Modest Wear</h1>
-      <p class="tagline">Modest in every detail. Elegant at every moment.</p>
-      <p>Graceful abayas, modest dresses, workwear and hijabs for college, the office,
-        weddings, Eid and Iftar, delivered to your door anywhere in Sierra Leone.</p>
-      <a href="#collection" class="btn">Shop the Collection</a>
-      <a href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20would%20like%20to%20place%20an%20order."
-         class="btn btn-outline" target="_blank" rel="noopener">Order on WhatsApp</a>
-      <img src="images/hero.jpg"
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Welcome to</p>
+        <h1>Mariam's Modest Wear</h1>
+        <p class="tagline">Modest in every detail. Elegant at every moment.</p>
+        <p>Graceful abayas, modest dresses, workwear and hijabs for college, the office,
+          weddings, Eid and Iftar, delivered to your door anywhere in Sierra Leone.</p>
+        <a href="#collection" class="btn">Shop the Collection</a>
+        <a href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20would%20like%20to%20place%20an%20order."
+           class="btn btn-outline" target="_blank" rel="noopener">Order on WhatsApp</a>
+      </div>
+      <img src="images/hero.jpg" class="hero-img"
            alt="Smiling woman in a soft beige hijab and flowing cream abaya">
-    </div>
+    </section>
 
-    <!-- 2. SIGNATURE EDIT (featured pieces) -->
-    <div id="signature" class="signature">
+    <!-- 2. SIGNATURE EDIT -->
+    <section id="signature" class="signature">
       <p class="eyebrow">Handpicked by Mariam</p>
       <h2>The Signature Edit</h2>
       <p>Our most-loved pieces for this season's celebrations.</p>
 
-      <div class="product-card">
-        <img src="images/safiya-abaya.jpg" alt="Sand-coloured chiffon abaya with gold trim on the sleeves">
-        <h3>Safiya Gold-Trim Abaya</h3>
-        <p>Flowing chiffon with hand-finished gold trim. Perfect for Eid and weddings.</p>
-        <p class="price">NLe 1,250</p>
-      </div>
+      <div class="product-grid">
+        <article class="product-card">
+          <img src="images/safiya-abaya.jpg" alt="Sand-coloured chiffon abaya with gold trim on the sleeves">
+          <h3>Safiya Gold-Trim Abaya</h3>
+          <p>Flowing chiffon with hand-finished gold trim. Perfect for Eid and weddings.</p>
+          <p class="price">NLe 1,250</p>
+        </article>
 
-      <div class="product-card">
-        <img src="images/amira-dress.jpg" alt="Dusty pink pleated chiffon maxi dress with long sleeves">
-        <h3>Amira Pleated Chiffon Maxi Dress</h3>
-        <p>Soft pleats and full sleeves, made for wedding guests.</p>
-        <p class="price">NLe 950</p>
-      </div>
+        <article class="product-card">
+          <img src="images/amira-dress.jpg" alt="Dusty pink pleated chiffon maxi dress with long sleeves">
+          <h3>Amira Pleated Chiffon Maxi Dress</h3>
+          <p>Soft pleats and full sleeves, made for wedding guests.</p>
+          <p class="price">NLe 950</p>
+        </article>
 
-      <div class="product-card">
-        <img src="images/sumayyah-coord.jpg" alt="Long camel blazer worn with matching wide-leg trousers">
-        <h3>Sumayyah Work Co-ord Set</h3>
-        <p>A long-line blazer and wide trousers for confident workdays.</p>
-        <p class="price">NLe 850</p>
-      </div>
+        <article class="product-card">
+          <img src="images/sumayyah-coord.jpg" alt="Long camel blazer worn with matching wide-leg trousers">
+          <h3>Sumayyah Work Co-ord Set</h3>
+          <p>A long-line blazer and wide trousers for confident workdays.</p>
+          <p class="price">NLe 850</p>
+        </article>
 
-      <div class="product-card">
-        <img src="images/khadija-kaftan.jpg" alt="Emerald green kaftan with gold embroidery at the neckline">
-        <h3>Khadija Iftar Kaftan</h3>
-        <p>Light, graceful and comfortable for Iftar gatherings.</p>
-        <p class="price">NLe 700</p>
+        <article class="product-card">
+          <img src="images/khadija-kaftan.jpg" alt="Emerald green kaftan with gold embroidery at the neckline">
+          <h3>Khadija Iftar Kaftan</h3>
+          <p>Light, graceful and comfortable for Iftar gatherings.</p>
+          <p class="price">NLe 700</p>
+        </article>
       </div>
-    </div>
+    </section>
 
     <!-- 3. SHOP BY OCCASION -->
-    <div id="occasions" class="occasions">
+    <section id="occasions" class="occasions">
       <p class="eyebrow">Dress for the moment</p>
       <h2>Shop by Occasion</h2>
 
-      <a href="#collection" class="occasion-tile">
-        <img src="images/amira-dress.jpg" alt="Woman in a pink pleated maxi dress for a wedding">
-        <h3>Weddings</h3>
-      </a>
-      <a href="#collection" class="occasion-tile">
-        <img src="images/layla-dress.jpg" alt="Woman in a satin Eid dress">
-        <h3>Eid &amp; Celebrations</h3>
-      </a>
-      <a href="#collection" class="occasion-tile">
-        <img src="images/khadija-kaftan.jpg" alt="Woman in a green kaftan for Iftar">
-        <h3>Iftar &amp; Islamic Events</h3>
-      </a>
-      <a href="#collection" class="occasion-tile">
-        <img src="images/sumayyah-coord.jpg" alt="Woman in a camel blazer set for work">
-        <h3>Work</h3>
-      </a>
-      <a href="#collection" class="occasion-tile">
-        <img src="images/iman-tunic.jpg" alt="Student in a long tunic and hijab">
-        <h3>College</h3>
-      </a>
-      <a href="#collection" class="occasion-tile">
-        <img src="images/noor-abaya.jpg" alt="Woman in a classic black abaya">
-        <h3>Everyday</h3>
-      </a>
-    </div>
+      <div class="occasion-grid">
+        <a href="#collection" class="occasion-tile">
+          <img src="images/amira-dress.jpg" alt="">
+          <h3>Weddings</h3>
+        </a>
+        <a href="#collection" class="occasion-tile">
+          <img src="images/layla-dress.jpg" alt="">
+          <h3>Eid &amp; Celebrations</h3>
+        </a>
+        <a href="#collection" class="occasion-tile">
+          <img src="images/khadija-kaftan.jpg" alt="">
+          <h3>Iftar &amp; Islamic Events</h3>
+        </a>
+        <a href="#collection" class="occasion-tile">
+          <img src="images/sumayyah-coord.jpg" alt="">
+          <h3>Work</h3>
+        </a>
+        <a href="#collection" class="occasion-tile">
+          <img src="images/iman-tunic.jpg" alt="">
+          <h3>College</h3>
+        </a>
+        <a href="#collection" class="occasion-tile">
+          <img src="images/noor-abaya.jpg" alt="">
+          <h3>Everyday</h3>
+        </a>
+      </div>
+    </section>
 
     <!-- 4. COLLECTION (JavaScript will build these cards from data in Milestones 6, 7 and 10) -->
-    <div id="collection" class="collection">
+    <section id="collection" class="collection">
       <p class="eyebrow">The full range</p>
       <h2>Our Collection</h2>
       <p>Abayas, dresses, trousers, shirts, hijabs and accessories, all priced in NLe.</p>
 
-      <div class="product-card">
-        <img src="images/noor-abaya.jpg" alt="Classic black abaya with a simple open front">
-        <h3>Noor Classic Black Abaya</h3>
-        <p class="price">NLe 650</p>
+      <div class="product-grid" id="product-list">
+        <article class="product-card">
+          <img src="images/noor-abaya.jpg" alt="Classic black abaya with a simple open front">
+          <h3>Noor Classic Black Abaya</h3>
+          <p class="price">NLe 650</p>
+        </article>
+        <article class="product-card">
+          <img src="images/layla-dress.jpg" alt="Champagne satin dress with long sleeves">
+          <h3>Layla Satin Eid Dress</h3>
+          <p class="price">NLe 1,100</p>
+        </article>
+        <article class="product-card">
+          <img src="images/hana-trousers.jpg" alt="Beige linen wide-leg trousers">
+          <h3>Hana Linen Wide-Leg Trousers</h3>
+          <p class="price">NLe 350</p>
+        </article>
+        <article class="product-card">
+          <img src="images/zainab-shirt.jpg" alt="Ivory long-sleeved satin shirt">
+          <h3>Zainab Long-Sleeved Satin Shirt</h3>
+          <p class="price">NLe 380</p>
+        </article>
+        <article class="product-card">
+          <img src="images/jersey-hijab.jpg" alt="Folded jersey hijabs in neutral colours">
+          <h3>Premium Jersey Hijab</h3>
+          <p class="price">NLe 120</p>
+        </article>
+        <article class="product-card">
+          <img src="images/hijab-kit.jpg" alt="Inner cap, magnetic pins and a gold brooch laid out together">
+          <h3>Hijab Essentials Kit</h3>
+          <p class="price">NLe 75</p>
+        </article>
       </div>
-      <div class="product-card">
-        <img src="images/layla-dress.jpg" alt="Champagne satin dress with long sleeves">
-        <h3>Layla Satin Eid Dress</h3>
-        <p class="price">NLe 1,100</p>
-      </div>
-      <div class="product-card">
-        <img src="images/hana-trousers.jpg" alt="Beige linen wide-leg trousers">
-        <h3>Hana Linen Wide-Leg Trousers</h3>
-        <p class="price">NLe 350</p>
-      </div>
-      <div class="product-card">
-        <img src="images/zainab-shirt.jpg" alt="Ivory long-sleeved satin shirt">
-        <h3>Zainab Long-Sleeved Satin Shirt</h3>
-        <p class="price">NLe 380</p>
-      </div>
-      <div class="product-card">
-        <img src="images/jersey-hijab.jpg" alt="Folded jersey hijabs in neutral colours">
-        <h3>Premium Jersey Hijab</h3>
-        <p class="price">NLe 120</p>
-      </div>
-      <div class="product-card">
-        <img src="images/hijab-kit.jpg" alt="Inner cap, magnetic pins and a gold brooch laid out together">
-        <h3>Hijab Essentials Kit</h3>
-        <p class="price">NLe 75</p>
-      </div>
-    </div>
+    </section>
 
-    <!-- 5. REVIEWS (the review form is added in Milestone 3, saving in Milestone 10) -->
-    <div id="reviews" class="reviews">
+    <!-- 5. REVIEWS: list + form (saving to the database comes in Milestone 10) -->
+    <section id="reviews" class="reviews">
       <p class="eyebrow">Loved by our customers</p>
       <h2>Customer Reviews</h2>
-      <p>No reviews yet. Bought from Mariam's? Be the first to share your experience.</p>
-    </div>
+
+      <div id="reviews-list" class="reviews-list">
+        <p>No reviews yet. Bought from Mariam's? Be the first to share your experience.</p>
+      </div>
+
+      <form id="review-form" class="review-form">
+        <h3>Leave a Review</h3>
+
+        <label for="review-name">Your name</label>
+        <input type="text" id="review-name" name="customer_name" placeholder="e.g. Fatmata K." required>
+
+        <fieldset class="star-rating">
+          <legend>Your rating</legend>
+          <input type="radio" id="star5" name="rating" value="5" required>
+          <label for="star5">5 stars</label>
+          <input type="radio" id="star4" name="rating" value="4">
+          <label for="star4">4 stars</label>
+          <input type="radio" id="star3" name="rating" value="3">
+          <label for="star3">3 stars</label>
+          <input type="radio" id="star2" name="rating" value="2">
+          <label for="star2">2 stars</label>
+          <input type="radio" id="star1" name="rating" value="1">
+          <label for="star1">1 star</label>
+        </fieldset>
+
+        <label for="review-product">What did you buy? (optional)</label>
+        <input type="text" id="review-product" name="product_name" placeholder="e.g. Safiya Gold-Trim Abaya">
+
+        <label for="review-comment">Your review</label>
+        <textarea id="review-comment" name="comment" rows="4"
+                  placeholder="Tell other customers about the quality, fit and delivery" required></textarea>
+
+        <button type="submit" class="btn">Submit Review</button>
+        <p id="review-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
 
     <!-- 6. ABOUT -->
-    <div id="about" class="about">
+    <section id="about" class="about">
       <img src="images/about.jpg" alt="Neatly folded hijabs and abayas on a wooden table">
-      <p class="eyebrow">Our story</p>
-      <h2>About Mariam's</h2>
-      <p>Mariam's Modest Wear was started in Freetown to make modest dressing easy, elegant
-        and affordable. Whether you are heading to lectures, the office, a wedding or Eid prayers,
-        we help you stay modest and still look your best.</p>
-      <h3>Modesty</h3>
-      <p>Every piece is chosen for full, comfortable coverage.</p>
-      <h3>Quality</h3>
-      <p>Soft fabrics and careful finishing that last.</p>
-      <h3>Affordability</h3>
-      <p>Classy looks at prices that make sense in Sierra Leone.</p>
-    </div>
+      <div class="about-text">
+        <p class="eyebrow">Our story</p>
+        <h2>About Mariam's</h2>
+        <p>Mariam's Modest Wear was started in Freetown to make modest dressing easy, elegant
+          and affordable. Whether you are heading to lectures, the office, a wedding or Eid prayers,
+          we help you stay modest and still look your best.</p>
+        <div class="values">
+          <div class="value">
+            <h3>Modesty</h3>
+            <p>Every piece is chosen for full, comfortable coverage.</p>
+          </div>
+          <div class="value">
+            <h3>Quality</h3>
+            <p>Soft fabrics and careful finishing that last.</p>
+          </div>
+          <div class="value">
+            <h3>Affordability</h3>
+            <p>Classy looks at prices that make sense in Sierra Leone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- 7. HOW TO ORDER -->
-    <div id="order" class="order">
+    <section id="order" class="order">
       <p class="eyebrow">Simple and safe</p>
       <h2>How to Order</h2>
-      <ol>
+      <ol class="steps">
         <li><strong>Choose</strong> your favourite pieces from the collection.</li>
         <li><strong>Message us</strong> on WhatsApp or send the contact form with the item name and size.</li>
         <li><strong>Pay and receive</strong> with Orange Money, Afrimoney or cash on delivery or pickup.</li>
@@ -192,32 +243,73 @@
         <li>Nationwide delivery outside Freetown. We confirm the fee on WhatsApp.</li>
         <li>Free pickup at Mongegba Garage, off Grafton, Freetown.</li>
       </ul>
-    </div>
+    </section>
 
-    <!-- 8. CONTACT (the enquiry form is added in Milestone 3) -->
-    <div id="contact" class="contact">
+    <!-- 8. CONTACT: details + enquiry form -->
+    <section id="contact" class="contact">
       <p class="eyebrow">We'd love to hear from you</p>
       <h2>Contact Us</h2>
-      <p>Phone &amp; WhatsApp: <a href="tel:+23272320584">072 320 584</a></p>
-      <p>Email: <a href="mailto:mariamdollymanskhanu@gmail.com">mariamdollymanskhanu@gmail.com</a></p>
-      <p>Location: Mongegba Garage, off Grafton, Freetown, Sierra Leone
-        (<a href="https://www.google.com/maps/search/?api=1&amp;query=Grafton+Freetown+Sierra+Leone"
-            target="_blank" rel="noopener">open map</a>)</p>
-      <p>Payment: Orange Money · Afrimoney · Cash</p>
-    </div>
 
-  </div>
+      <div class="contact-wrap">
+        <address class="contact-details">
+          <p><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+23272320584">072 320 584</a></p>
+          <p><strong>Email:</strong> <a href="mailto:mariamdollymanskhanu@gmail.com">mariamdollymanskhanu@gmail.com</a></p>
+          <p><strong>Location:</strong> Mongegba Garage, off Grafton, Freetown, Sierra Leone
+            (<a href="https://www.google.com/maps/search/?api=1&amp;query=Grafton+Freetown+Sierra+Leone"
+                target="_blank" rel="noopener">open map</a>)</p>
+          <p><strong>Payment:</strong> Orange Money · Afrimoney · Cash</p>
+        </address>
 
-  <!-- ===== FOOTER (becomes <footer> in Milestone 3) ===== -->
-  <div class="site-footer">
-    <p><strong>Mariam's Modest Wear</strong>: elegant, affordable modest fashion for women across Sierra Leone.</p>
-    <p><a href="#collection">Shop</a> · <a href="#order">Delivery &amp; Payment</a> · <a href="#contact">Contact</a></p>
-    <p>© 2026 Mariam's Modest Wear. Website designed and developed by Mariam Dolly Mans-Khanu.</p>
-  </div>
+        <form id="contact-form" class="contact-form">
+          <h3>Send an Enquiry</h3>
+
+          <label for="full-name">Full name</label>
+          <input type="text" id="full-name" name="full_name" placeholder="e.g. Aminata Sesay" required>
+
+          <label for="phone">Phone / WhatsApp number</label>
+          <input type="tel" id="phone" name="phone" placeholder="e.g. 076 123 456" required>
+
+          <label for="email">Email (optional)</label>
+          <input type="email" id="email" name="email" placeholder="e.g. aminata@email.com">
+
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest">
+            <option value="General enquiry">General enquiry</option>
+            <option value="Wedding outfit">Wedding outfit</option>
+            <option value="Eid outfit">Eid outfit</option>
+            <option value="Iftar or Islamic event">Iftar or Islamic event</option>
+            <option value="Workwear">Workwear</option>
+            <option value="College outfits">College outfits</option>
+            <option value="Hijabs and accessories">Hijabs and accessories</option>
+          </select>
+
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5"
+                    placeholder="Item name, size, colour and where you want delivery" required></textarea>
+
+          <button type="submit" class="btn">Send Message</button>
+          <p id="form-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <p class="footer-brand"><strong>Mariam's Modest Wear</strong>: elegant, affordable modest fashion for women across Sierra Leone.</p>
+    <nav aria-label="Footer links">
+      <a href="#collection">Shop</a> ·
+      <a href="#order">Delivery &amp; Payment</a> ·
+      <a href="#reviews">Reviews</a> ·
+      <a href="#contact">Contact</a>
+    </nav>
+    <p>© 2026 Mariam's Modest Wear. Website designed and developed by Mariam Dolly Manskhanu.</p>
+  </footer>
 
   <!-- Floating WhatsApp button (styled in Milestone 4) -->
   <a href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20have%20a%20question."
-     class="whatsapp-float" target="_blank" rel="noopener">Chat on WhatsApp</a>
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with Mariam on WhatsApp">WhatsApp</a>
 
 </body>
 </html>
