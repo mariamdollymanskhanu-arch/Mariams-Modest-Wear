@@ -20,194 +20,248 @@
     <p>Delivery across Sierra Leone · Pickup in Freetown · Orange Money &amp; Afrimoney accepted</p>
   </div>
 
-  <!-- ===== HEADER: logo + main navigation ===== -->
+  <!-- ===== HEADER: logo + navigation + cart ===== -->
   <header class="site-header">
-    <a href="#home" class="logo" aria-label="Mariam's Modest Wear, back to top">
-      <span class="logo-circle">M</span>
-      <span class="logo-text">Mariam's <small>Modest Wear</small></span>
-    </a>
+    <div class="header-inner">
 
-    <nav class="main-nav" aria-label="Main navigation">
-      <ul class="nav-links">
-        <li><a href="#signature">Signature Edit</a></li>
-        <li><a href="#occasions">Occasions</a></li>
-        <li><a href="#collection">Collection</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#order">How to Order</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+      <a href="#home" class="logo" aria-label="Mariam's Modest Wear, back to top">
+        <span class="logo-circle">M</span>
+        <span class="logo-text">Mariam's <small>Modest Wear</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#signature">Signature Edit</a></li>
+          <li><a href="#occasions">Occasions</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <!-- Cart button (the cart opens with JavaScript in Milestone 7) -->
+      <button type="button" class="cart-btn" aria-label="Open shopping cart">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7z"/>
+          <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+        </svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </button>
+
+    </div>
   </header>
 
-  <!-- ===== MAIN: the content that is unique to this page ===== -->
+  <!-- ===== MAIN ===== -->
   <main>
 
-    <!-- 1. HERO -->
+    <!-- 1. HERO (the photo is set as a background in style.css) -->
     <section id="home" class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Welcome to</p>
-        <h1>Mariam's Modest Wear</h1>
-        <p class="tagline">Modest in every detail. Elegant at every moment.</p>
-        <p>Graceful abayas, modest dresses, workwear and hijabs for college, the office,
-          weddings, Eid and Iftar, delivered to your door anywhere in Sierra Leone.</p>
-        <a href="#collection" class="btn">Shop the Collection</a>
-        <a href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20would%20like%20to%20place%20an%20order."
-           class="btn btn-outline" target="_blank" rel="noopener">Order on WhatsApp</a>
+        <p class="eyebrow">Welcome to Mariam's</p>
+        <h1>
+          <span class="visually-hidden">Mariam's Modest Wear: </span>
+          Modest in every detail. <em>Elegant</em> at every moment.
+        </h1>
+        <p class="hero-intro">Graceful abayas, modest dresses, workwear and hijabs for college,
+          the office, weddings, Eid and Iftar, delivered to your door anywhere in Sierra Leone.</p>
+        <div class="hero-buttons">
+          <a href="#collection" class="btn">Shop Now</a>
+          <a href="#collection" class="btn btn-outline">Explore Abayas</a>
+        </div>
       </div>
-      <img src="images/hero.jpg" class="hero-img"
-           alt="Smiling woman in a soft beige hijab and flowing cream abaya">
     </section>
 
     <!-- 2. SIGNATURE EDIT -->
     <section id="signature" class="signature">
-      <p class="eyebrow">Handpicked by Mariam</p>
-      <h2>The Signature Edit</h2>
-      <p>Our most-loved pieces for this season's celebrations.</p>
+      <div class="section-head">
+        <p class="eyebrow">Handpicked by Mariam</p>
+        <h2>The Signature Edit</h2>
+        <p>Our most-loved pieces for this season's celebrations.</p>
+      </div>
 
       <div class="product-grid">
         <article class="product-card">
           <img src="images/safiya-abaya.jpg" alt="Sand-coloured chiffon abaya with gold trim on the sleeves">
-          <h3>Safiya Gold-Trim Abaya</h3>
-          <p>Flowing chiffon with hand-finished gold trim. Perfect for Eid and weddings.</p>
-          <p class="price">NLe 1,250</p>
+          <div class="card-body">
+            <h3>Safiya Gold-Trim Abaya</h3>
+            <p>Flowing chiffon with hand-finished gold trim. Perfect for Eid and weddings.</p>
+            <p class="price">NLe 1,250</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
 
         <article class="product-card">
           <img src="images/amira-dress.jpg" alt="Dusty pink pleated chiffon maxi dress with long sleeves">
-          <h3>Amira Pleated Chiffon Maxi Dress</h3>
-          <p>Soft pleats and full sleeves, made for wedding guests.</p>
-          <p class="price">NLe 950</p>
+          <div class="card-body">
+            <h3>Amira Pleated Chiffon Maxi Dress</h3>
+            <p>Soft pleats and full sleeves, made for wedding guests.</p>
+            <p class="price">NLe 950</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
 
         <article class="product-card">
           <img src="images/sumayyah-coord.jpg" alt="Long camel blazer worn with matching wide-leg trousers">
-          <h3>Sumayyah Work Co-ord Set</h3>
-          <p>A long-line blazer and wide trousers for confident workdays.</p>
-          <p class="price">NLe 850</p>
+          <div class="card-body">
+            <h3>Sumayyah Work Co-ord Set</h3>
+            <p>A long-line blazer and wide trousers for confident workdays.</p>
+            <p class="price">NLe 850</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
 
         <article class="product-card">
           <img src="images/khadija-kaftan.jpg" alt="Emerald green kaftan with gold embroidery at the neckline">
-          <h3>Khadija Iftar Kaftan</h3>
-          <p>Light, graceful and comfortable for Iftar gatherings.</p>
-          <p class="price">NLe 700</p>
+          <div class="card-body">
+            <h3>Khadija Iftar Kaftan</h3>
+            <p>Light, graceful and comfortable for Iftar gatherings.</p>
+            <p class="price">NLe 700</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 3. SHOP BY OCCASION -->
+    <!-- 3. SHOP BY OCCASION (photo tiles with text on top) -->
     <section id="occasions" class="occasions">
-      <p class="eyebrow">Dress for the moment</p>
-      <h2>Shop by Occasion</h2>
+      <div class="section-head">
+        <p class="eyebrow">Dress for the moment</p>
+        <h2>Shop by Occasion</h2>
+      </div>
 
       <div class="occasion-grid">
         <a href="#collection" class="occasion-tile">
           <img src="images/amira-dress.jpg" alt="">
-          <h3>Weddings</h3>
+          <span class="tile-text"><span class="tile-title">Weddings</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile">
           <img src="images/layla-dress.jpg" alt="">
-          <h3>Eid &amp; Celebrations</h3>
+          <span class="tile-text"><span class="tile-title">Eid &amp; Celebrations</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile">
           <img src="images/khadija-kaftan.jpg" alt="">
-          <h3>Iftar &amp; Islamic Events</h3>
+          <span class="tile-text"><span class="tile-title">Iftar &amp; Islamic Events</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile">
           <img src="images/sumayyah-coord.jpg" alt="">
-          <h3>Work</h3>
+          <span class="tile-text"><span class="tile-title">Work</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile">
           <img src="images/iman-tunic.jpg" alt="">
-          <h3>College</h3>
+          <span class="tile-text"><span class="tile-title">College</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile">
           <img src="images/noor-abaya.jpg" alt="">
-          <h3>Everyday</h3>
+          <span class="tile-text"><span class="tile-title">Everyday</span><span class="tile-link">Shop now</span></span>
         </a>
       </div>
     </section>
 
     <!-- 4. COLLECTION (JavaScript will build these cards from data in Milestones 6, 7 and 10) -->
     <section id="collection" class="collection">
-      <p class="eyebrow">The full range</p>
-      <h2>Our Collection</h2>
-      <p>Abayas, dresses, trousers, shirts, hijabs and accessories, all priced in NLe.</p>
+      <div class="section-head">
+        <p class="eyebrow">The full range</p>
+        <h2>Our Collection</h2>
+        <p>Abayas, dresses, trousers, shirts, hijabs and accessories, all priced in NLe.</p>
+      </div>
 
       <div class="product-grid" id="product-list">
         <article class="product-card">
           <img src="images/noor-abaya.jpg" alt="Classic black abaya with a simple open front">
-          <h3>Noor Classic Black Abaya</h3>
-          <p class="price">NLe 650</p>
+          <div class="card-body">
+            <h3>Noor Classic Black Abaya</h3>
+            <p class="price">NLe 650</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
         <article class="product-card">
           <img src="images/layla-dress.jpg" alt="Champagne satin dress with long sleeves">
-          <h3>Layla Satin Eid Dress</h3>
-          <p class="price">NLe 1,100</p>
+          <div class="card-body">
+            <h3>Layla Satin Eid Dress</h3>
+            <p class="price">NLe 1,100</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
         <article class="product-card">
           <img src="images/hana-trousers.jpg" alt="Beige linen wide-leg trousers">
-          <h3>Hana Linen Wide-Leg Trousers</h3>
-          <p class="price">NLe 350</p>
+          <div class="card-body">
+            <h3>Hana Linen Wide-Leg Trousers</h3>
+            <p class="price">NLe 350</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
         <article class="product-card">
           <img src="images/zainab-shirt.jpg" alt="Ivory long-sleeved satin shirt">
-          <h3>Zainab Long-Sleeved Satin Shirt</h3>
-          <p class="price">NLe 380</p>
+          <div class="card-body">
+            <h3>Zainab Long-Sleeved Satin Shirt</h3>
+            <p class="price">NLe 380</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
         <article class="product-card">
           <img src="images/jersey-hijab.jpg" alt="Folded jersey hijabs in neutral colours">
-          <h3>Premium Jersey Hijab</h3>
-          <p class="price">NLe 120</p>
+          <div class="card-body">
+            <h3>Premium Jersey Hijab</h3>
+            <p class="price">NLe 120</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
         <article class="product-card">
           <img src="images/hijab-kit.jpg" alt="Inner cap, magnetic pins and a gold brooch laid out together">
-          <h3>Hijab Essentials Kit</h3>
-          <p class="price">NLe 75</p>
+          <div class="card-body">
+            <h3>Hijab Essentials Kit</h3>
+            <p class="price">NLe 75</p>
+            <button type="button" class="btn btn-small add-to-cart">Add to Cart</button>
+          </div>
         </article>
       </div>
     </section>
 
-    <!-- 5. REVIEWS: list + form (saving to the database comes in Milestone 10) -->
+    <!-- 5. REVIEWS -->
     <section id="reviews" class="reviews">
-      <p class="eyebrow">Loved by our customers</p>
-      <h2>Customer Reviews</h2>
-
-      <div id="reviews-list" class="reviews-list">
-        <p>No reviews yet. Bought from Mariam's? Be the first to share your experience.</p>
+      <div class="section-head">
+        <p class="eyebrow">Loved by our customers</p>
+        <h2>Customer Reviews</h2>
       </div>
 
-      <form id="review-form" class="review-form">
-        <h3>Leave a Review</h3>
+      <div class="reviews-wrap">
+        <div id="reviews-list" class="reviews-list">
+          <p>No reviews yet. Bought from Mariam's? Be the first to share your experience.</p>
+        </div>
 
-        <label for="review-name">Your name</label>
-        <input type="text" id="review-name" name="customer_name" placeholder="e.g. Fatmata K." required>
+        <form id="review-form" class="review-form">
+          <h3>Leave a Review</h3>
 
-        <fieldset class="star-rating">
-          <legend>Your rating</legend>
-          <input type="radio" id="star5" name="rating" value="5" required>
-          <label for="star5">5 stars</label>
-          <input type="radio" id="star4" name="rating" value="4">
-          <label for="star4">4 stars</label>
-          <input type="radio" id="star3" name="rating" value="3">
-          <label for="star3">3 stars</label>
-          <input type="radio" id="star2" name="rating" value="2">
-          <label for="star2">2 stars</label>
-          <input type="radio" id="star1" name="rating" value="1">
-          <label for="star1">1 star</label>
-        </fieldset>
+          <label for="review-name">Your name</label>
+          <input type="text" id="review-name" name="customer_name" placeholder="e.g. Fatmata K." required>
 
-        <label for="review-product">What did you buy? (optional)</label>
-        <input type="text" id="review-product" name="product_name" placeholder="e.g. Safiya Gold-Trim Abaya">
+          <fieldset class="star-rating">
+            <legend>Your rating</legend>
+            <input type="radio" id="star5" name="rating" value="5" required>
+            <label for="star5">5 stars</label>
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4">4 stars</label>
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3">3 stars</label>
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2">2 stars</label>
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1">1 star</label>
+          </fieldset>
 
-        <label for="review-comment">Your review</label>
-        <textarea id="review-comment" name="comment" rows="4"
-                  placeholder="Tell other customers about the quality, fit and delivery" required></textarea>
+          <label for="review-product">What did you buy? (optional)</label>
+          <input type="text" id="review-product" name="product_name" placeholder="e.g. Safiya Gold-Trim Abaya">
 
-        <button type="submit" class="btn">Submit Review</button>
-        <p id="review-status" class="form-status" aria-live="polite"></p>
-      </form>
+          <label for="review-comment">Your review</label>
+          <textarea id="review-comment" name="comment" rows="4"
+                    placeholder="Tell other customers about the quality, fit and delivery" required></textarea>
+
+          <button type="submit" class="btn">Submit Review</button>
+          <p id="review-status" class="form-status" aria-live="polite"></p>
+        </form>
+      </div>
     </section>
 
     <!-- 6. ABOUT -->
@@ -238,34 +292,75 @@
 
     <!-- 7. HOW TO ORDER -->
     <section id="order" class="order">
-      <p class="eyebrow">Simple and safe</p>
-      <h2>How to Order</h2>
+      <div class="section-head">
+        <p class="eyebrow">Simple and safe</p>
+        <h2>How to Order</h2>
+      </div>
       <ol class="steps">
-        <li><strong>Choose</strong> your favourite pieces from the collection.</li>
-        <li><strong>Message us</strong> on WhatsApp or send the contact form with the item name and size.</li>
-        <li><strong>Pay and receive</strong> with Orange Money, Afrimoney or cash on delivery or pickup.</li>
+        <li><span class="step-number">1</span><h3>Choose</h3><p>Add your favourite pieces to the cart.</p></li>
+        <li><span class="step-number">2</span><h3>Send on WhatsApp</h3><p>Check out on WhatsApp with your size and delivery address.</p></li>
+        <li><span class="step-number">3</span><h3>Pay &amp; Receive</h3><p>Pay with Orange Money, Afrimoney or cash on delivery or pickup.</p></li>
       </ol>
-      <h3>Delivery &amp; Pickup</h3>
-      <ul>
-        <li>Delivery within Freetown, from NLe 30 depending on your area.</li>
-        <li>Nationwide delivery outside Freetown. We confirm the fee on WhatsApp.</li>
-        <li>Free pickup at Mongegba Garage, off Grafton, Freetown.</li>
-      </ul>
     </section>
 
-    <!-- 8. CONTACT: details + enquiry form -->
+    <!-- 8. CUSTOMER CARE (click a title to open it: <details> needs no JavaScript) -->
+    <section id="care" class="care">
+      <div class="section-head">
+        <p class="eyebrow">We're here to help</p>
+        <h2>Customer Care</h2>
+      </div>
+
+      <div class="care-list">
+        <details id="track">
+          <summary>Track an Order</summary>
+          <p>Send us your name and order date on WhatsApp and we will tell you exactly where your parcel is.</p>
+          <a class="btn btn-small" target="_blank" rel="noopener"
+             href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20would%20like%20to%20track%20my%20order.%20My%20name%20is%20">Track on WhatsApp</a>
+        </details>
+
+        <details id="delivery">
+          <summary>Delivery &amp; Returns</summary>
+          <ul>
+            <li>Freetown delivery: 1–2 days, from NLe 30 depending on your area.</li>
+            <li>Outside Freetown: 2–5 days. We confirm the fee on WhatsApp before sending.</li>
+            <li>Free pickup at Mongegba Garage, off Grafton, Freetown.</li>
+            <li>Exchanges within 3 days if the item is unworn and has its tags. Hijabs and accessories cannot be exchanged for hygiene reasons.</li>
+          </ul>
+        </details>
+
+        <details id="privacy">
+          <summary>Privacy Policy</summary>
+          <p>We only collect the details you choose to send us (name, phone number, email and message) so we can reply and deliver your order.
+            They are stored securely and never sold or shared with anyone else. To have your details removed, contact us on WhatsApp or by email.</p>
+        </details>
+
+        <details id="terms">
+          <summary>Terms &amp; Conditions</summary>
+          <ul>
+            <li>All prices are in New Leones (NLe) and may change without notice.</li>
+            <li>An order is confirmed once we reply on WhatsApp with your total.</li>
+            <li>Payment by Orange Money or Afrimoney is made before delivery outside Freetown. Cash is accepted on delivery within Freetown or at pickup.</li>
+            <li>Colours may look slightly different on different screens.</li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT -->
     <section id="contact" class="contact">
-      <p class="eyebrow">We'd love to hear from you</p>
-      <h2>Contact Us</h2>
+      <div class="section-head">
+        <p class="eyebrow">We'd love to hear from you</p>
+        <h2>Contact Us</h2>
+      </div>
 
       <div class="contact-wrap">
         <address class="contact-details">
-          <p><strong>Phone &amp; WhatsApp:</strong> <a href="tel:+23272320584">072 320 584</a></p>
-          <p><strong>Email:</strong> <a href="mailto:mariamdollymanskhanu@gmail.com">mariamdollymanskhanu@gmail.com</a></p>
-          <p><strong>Location:</strong> Mongegba Garage, off Grafton, Freetown, Sierra Leone
-            (<a href="https://www.google.com/maps/search/?api=1&amp;query=Grafton+Freetown+Sierra+Leone"
-                target="_blank" rel="noopener">open map</a>)</p>
-          <p><strong>Payment:</strong> Orange Money · Afrimoney · Cash</p>
+          <p><strong>Phone &amp; WhatsApp</strong><br><a href="tel:+23272320584">072 320 584</a></p>
+          <p><strong>Email</strong><br><a href="mailto:mariamdollymanskhanu@gmail.com">mariamdollymanskhanu@gmail.com</a></p>
+          <p><strong>Location</strong><br>Mongegba Garage, off Grafton, Freetown, Sierra Leone<br>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Grafton+Freetown+Sierra+Leone"
+               target="_blank" rel="noopener">Open in Google Maps</a></p>
+          <p><strong>Payment</strong><br>Orange Money · Afrimoney · Cash</p>
         </address>
 
         <form id="contact-form" class="contact-form">
@@ -303,21 +398,63 @@
 
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- ===== FOOTER: 4 columns ===== -->
   <footer class="site-footer">
-    <p class="footer-brand"><strong>Mariam's Modest Wear</strong>: elegant, affordable modest fashion for women across Sierra Leone.</p>
-    <nav aria-label="Footer links">
-      <a href="#collection">Shop</a> ·
-      <a href="#order">Delivery &amp; Payment</a> ·
-      <a href="#reviews">Reviews</a> ·
-      <a href="#contact">Contact</a>
-    </nav>
-    <p>© 2026 Mariam's Modest Wear. Website designed and developed by Mariam Dolly Mans-Khanu.</p>
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <p class="footer-logo">Mariam's <small>Modest Wear</small></p>
+        <p>Elegant, affordable modest fashion for women across Sierra Leone.
+          Modest in every detail. Elegant at every moment.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Shop links">
+        <h2 class="footer-title">Shop</h2>
+        <ul>
+          <li><a href="#collection">Shop All</a></li>
+          <li><a href="#collection">Abayas</a></li>
+          <li><a href="#collection">Modest Dresses</a></li>
+          <li><a href="#collection">Trousers &amp; Shirts</a></li>
+          <li><a href="#collection">Long Tops</a></li>
+          <li><a href="#collection">Hijabs &amp; Accessories</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Customer care links">
+        <h2 class="footer-title">Customer Care</h2>
+        <ul>
+          <li><a href="#track">Track an Order</a></li>
+          <li><a href="#delivery">Delivery &amp; Returns</a></li>
+          <li><a href="#order">How to Order</a></li>
+          <li><a href="#privacy">Privacy Policy</a></li>
+          <li><a href="#terms">Terms &amp; Conditions</a></li>
+          <li><a href="#about">About Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-title">Contact</h2>
+        <ul>
+          <li><a href="tel:+23272320584">072 320 584</a></li>
+          <li><a href="mailto:mariamdollymanskhanu@gmail.com">mariamdollymanskhanu@gmail.com</a></li>
+          <li>Mongegba Garage, off Grafton, Freetown</li>
+          <li>Orange Money · Afrimoney · Cash</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <p class="footer-bottom">© 2026 Mariam Dolly Mans-Khanu · Mariam's Modest Wear. All rights reserved.</p>
   </footer>
 
-  <!-- Floating WhatsApp button (styled in Milestone 4) -->
+  <!-- Floating WhatsApp button -->
   <a href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20have%20a%20question."
-     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with Mariam on WhatsApp">WhatsApp</a>
+     class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with Mariam on WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/>
+    </svg>
+  </a>
 
 </body>
 </html>

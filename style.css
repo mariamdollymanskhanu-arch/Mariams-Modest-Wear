@@ -1,33 +1,36 @@
 /* =========================================================
    Mariam's Modest Wear: style.css
    Milestone 4: Visual identity (colours, fonts, spacing)
-   Layout (Flexbox, Grid, media queries) is added in Milestone 5
+   Milestone 5: Responsive layout (Flexbox, Grid, media queries)
    ========================================================= */
 
 
-/* ---------- 1. BRAND COLOURS & SETTINGS (CSS variables) ----------
-   We store our colours once here and reuse them everywhere.
-   To change the gold on the whole site, we only change one line. */
+/* ---------- 1. BRAND COLOURS & SETTINGS (CSS variables) ---------- */
 :root {
   --ivory: #F7F2EA;      /* page background */
   --cocoa: #4A3A32;      /* main text, buttons, footer */
-  --gold: #B08D57;       /* accent: small headings, borders, hovers */
+  --gold: #B08D57;       /* accent: labels, borders, hovers */
+  --gold-dark: #8C6D3F;  /* darker gold for small gold text (better contrast) */
   --sand: #EDE4D8;       /* cards and section backgrounds */
   --white: #FFFFFF;
 
   --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Jost', 'Segoe UI', Arial, sans-serif;
 
-  --space-section: 80px; /* space between sections */
-  --radius: 6px;         /* soft rounded corners */
+  --space-section: 88px;
+  --radius: 6px;
+  --max-width: 1200px;
 }
 
 
 /* ---------- 2. BASE STYLES ---------- */
-
-/* Makes width include padding and border, so sizes are predictable */
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;      /* menu links glide to each section */
+  scroll-padding-top: 90px;     /* stops the sticky header covering headings */
 }
 
 body {
@@ -36,14 +39,23 @@ body {
   color: var(--cocoa);
   font-family: var(--font-body);
   font-size: 17px;
-  line-height: 1.6;      /* comfortable, readable spacing between lines */
+  line-height: 1.6;
 }
 
-/* Images never overflow their container */
 img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* Hidden on screen but still read by screen readers and Google */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 
@@ -51,47 +63,28 @@ img {
 h1, h2, h3 {
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
   margin: 0 0 16px;
 }
 
-h1 {
-  font-size: 3.2rem;
-}
+h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 500; }
+h2 { font-size: clamp(2rem, 4vw, 2.8rem); }
+h3 { font-size: 1.45rem; }
 
-h2 {
-  font-size: 2.4rem;
-}
+p { margin: 0 0 16px; }
 
-h3 {
-  font-size: 1.5rem;
-}
-
-p {
-  margin: 0 0 16px;
-}
-
-/* Small gold label above headings, e.g. "HANDPICKED BY MARIAM" */
 .eyebrow {
-  color: var(--gold);
+  color: var(--gold-dark);
   font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
-  margin-bottom: 8px;
-}
-
-.tagline {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.6rem;
-  color: var(--gold);
+  margin-bottom: 10px;
 }
 
 .price {
   font-weight: 500;
   font-size: 1.1rem;
-  color: var(--cocoa);
 }
 
 
@@ -103,16 +96,14 @@ a {
   transition: color 0.2s ease;
 }
 
-a:hover {
-  color: var(--gold);
-}
+a:hover { color: var(--gold-dark); }
 
-/* Clear outline when using the keyboard (Tab key) for accessibility */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-textarea:focus-visible {
+textarea:focus-visible,
+summary:focus-visible {
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
@@ -124,14 +115,14 @@ textarea:focus-visible {
   background-color: var(--cocoa);
   color: var(--ivory);
   border: 2px solid var(--cocoa);
-  border-radius: var(--radius);
-  padding: 14px 32px;
-  margin: 8px 8px 8px 0;
+  border-radius: 2px;
+  padding: 16px 40px;
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 500;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -143,10 +134,14 @@ textarea:focus-visible {
   color: var(--white);
 }
 
-/* Second button style: outline only */
 .btn-outline {
   background-color: transparent;
   color: var(--cocoa);
+}
+
+.btn-small {
+  padding: 10px 18px;
+  font-size: 0.8rem;
 }
 
 
@@ -160,74 +155,130 @@ textarea:focus-visible {
   padding: 10px 16px;
 }
 
-.announcement p {
-  margin: 0;
-}
+.announcement p { margin: 0; }
 
 
-/* ---------- 7. HEADER & NAVIGATION ---------- */
+/* ---------- 7. HEADER & NAVIGATION (Flexbox) ---------- */
 .site-header {
+  position: sticky;      /* header stays at the top while scrolling */
+  top: 0;
+  z-index: 50;
   background-color: var(--ivory);
   border-bottom: 1px solid var(--sand);
-  padding: 16px 24px;
+}
+
+/* Flexbox puts logo, menu and cart in one row */
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
   color: var(--cocoa);
 }
 
-/* The round "M" monogram */
 .logo-circle {
-  display: inline-block;
-  width: 52px;
-  height: 52px;
-  line-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
   border: 1.5px solid var(--gold);
   border-radius: 50%;
-  text-align: center;
   font-family: var(--font-heading);
   font-style: italic;
-  font-size: 1.7rem;
-  color: var(--gold);
-  margin-right: 10px;
+  font-size: 1.8rem;
+  color: var(--gold-dark);
+  flex-shrink: 0;
 }
 
 .logo-text {
   font-family: var(--font-heading);
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   font-weight: 600;
+  line-height: 1;
 }
 
 .logo-text small {
   display: block;
+  margin-top: 6px;
   font-family: var(--font-body);
-  font-size: 0.7rem;
-  letter-spacing: 0.35em;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-dark);
 }
 
+/* Menu links side by side, evenly spaced */
 .nav-links {
   list-style: none;
+  margin: 0;
   padding: 0;
-  margin: 12px 0 0;
+  display: flex;
+  gap: 32px;
 }
 
 .nav-links a {
   text-decoration: none;
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  padding: 6px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.nav-links a:hover {
+  border-bottom-color: var(--gold);
+}
+
+/* Cart icon with a small gold counter */
+.cart-btn {
+  position: relative;
+  background: none;
+  border: none;
+  color: var(--cocoa);
+  cursor: pointer;
+  padding: 6px;
+}
+
+.cart-count {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background-color: var(--gold);
+  color: var(--white);
+  font-size: 0.72rem;
+  line-height: 20px;
+  text-align: center;
 }
 
 
-/* ---------- 8. SECTIONS: consistent spacing ---------- */
+/* ---------- 8. SECTIONS: consistent spacing and width ---------- */
+/* Padding keeps content centred and no wider than 1200px */
 section {
-  padding: var(--space-section) 24px;
+  padding: var(--space-section) max(24px, calc((100% - var(--max-width)) / 2));
 }
 
-/* Alternate background so sections are easy to tell apart */
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
 .signature,
 .reviews,
 .order {
@@ -235,79 +286,275 @@ section {
 }
 
 
-/* ---------- 9. HERO ---------- */
-.hero h1 {
-  font-size: 3.6rem;
+/* ---------- 9. HERO: full-width photo background ---------- */
+.hero {
+  min-height: 82vh;
+  display: flex;
+  align-items: center;
+  /* ivory fade on the left so the text is readable, photo on the right */
+  background-image:
+    linear-gradient(90deg, rgba(247, 242, 234, 0.97) 0%, rgba(247, 242, 234, 0.85) 40%, rgba(247, 242, 234, 0) 75%),
+    url("images/hero.jpg");
+  background-size: cover;
+  background-position: center right;
+  background-color: var(--sand);   /* shows if the photo is missing */
 }
 
-.hero-img {
-  border-radius: var(--radius);
-  margin-top: 24px;
+.hero-text {
+  max-width: 600px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-dark);
+}
+
+.hero-intro {
+  font-size: 1.15rem;
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 
-/* ---------- 10. PRODUCT CARDS & OCCASION TILES ---------- */
+/* ---------- 10. PRODUCT CARDS (CSS Grid) ---------- */
+/* Grid makes as many columns as fit, each at least 250px wide */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 28px;
+}
+
 .product-card {
   background-color: var(--white);
-  border: 1px solid var(--sand);
   border-radius: var(--radius);
-  padding: 16px;
-  margin-bottom: 24px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 12px rgba(74, 58, 50, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(74, 58, 50, 0.12);
 }
 
 .product-card img {
   width: 100%;
-  aspect-ratio: 3 / 4;   /* every product photo has the same shape */
-  object-fit: cover;     /* fills the box without stretching the photo */
-  border-radius: var(--radius);
-  margin-bottom: 16px;
-  background-color: var(--sand); /* shows while the photo loads */
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background-color: var(--sand);
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.card-body .add-to-cart {
+  margin-top: auto;    /* pushes the button to the bottom of every card */
+}
+
+
+/* ---------- 11. OCCASION TILES (Grid + text on photo) ---------- */
+.occasion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
 .occasion-tile {
+  position: relative;
   display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
   text-decoration: none;
-  margin-bottom: 24px;
+  aspect-ratio: 4 / 5;
+  background-color: var(--sand);
 }
 
 .occasion-tile img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.occasion-tile:hover img {
+  transform: scale(1.05);   /* gentle zoom on hover */
+}
+
+/* Dark fade at the bottom so white text is readable */
+.tile-text {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 60px 24px 24px;
+  background: linear-gradient(to top, rgba(74, 58, 50, 0.85), rgba(74, 58, 50, 0));
+  display: flex;
+  flex-direction: column;
+}
+
+.tile-title {
+  font-family: var(--font-heading);
+  font-size: 1.9rem;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.tile-link {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #E3C99A;
+}
+
+
+/* ---------- 12. REVIEWS ---------- */
+.reviews-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+
+/* ---------- 13. ABOUT (Grid: photo + text) ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.about img {
+  border-radius: var(--radius);
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: var(--radius);
+  width: 100%;
   background-color: var(--sand);
 }
 
-.occasion-tile h3 {
-  margin-top: 12px;
-}
-
-
-/* ---------- 11. ABOUT & HOW TO ORDER ---------- */
-.about img {
-  border-radius: var(--radius);
-  margin-bottom: 24px;
+.values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 24px;
 }
 
 .value h3 {
-  color: var(--gold);
+  color: var(--gold-dark);
   font-size: 1.3rem;
-}
-
-.steps li,
-.order ul li {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
 }
 
 
-/* ---------- 12. FORMS ---------- */
+/* ---------- 14. HOW TO ORDER (Flexbox: 3 steps in a row) ---------- */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 28px;
+}
+
+.steps li {
+  flex: 1;
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  color: var(--gold-dark);
+  margin-bottom: 16px;
+}
+
+
+/* ---------- 15. CUSTOMER CARE (fold-open panels) ---------- */
+.care-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.care-list details {
+  border-bottom: 1px solid #DCD0C0;
+  padding: 18px 4px;
+}
+
+.care-list summary {
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.care-list summary::-webkit-details-marker { display: none; }
+
+/* + sign that turns into − when open */
+.care-list summary::after {
+  content: "+";
+  color: var(--gold-dark);
+  font-size: 1.8rem;
+}
+
+.care-list details[open] summary::after {
+  content: "−";
+}
+
+.care-list details p,
+.care-list details ul {
+  margin-top: 14px;
+}
+
+
+/* ---------- 16. CONTACT (Grid: details + form) ---------- */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  align-items: start;
+}
+
+address {
+  font-style: normal;
+}
+
+.contact-details p {
+  margin-bottom: 24px;
+}
+
+
+/* ---------- 17. FORMS ---------- */
 .contact-form,
 .review-form {
   background-color: var(--white);
-  border: 1px solid var(--sand);
   border-radius: var(--radius);
   padding: 32px;
-  margin-top: 24px;
+  box-shadow: 0 2px 12px rgba(74, 58, 50, 0.06);
 }
 
 label,
@@ -338,7 +585,12 @@ textarea:focus {
   border-color: var(--gold);
 }
 
-/* Star rating group */
+.contact-form .btn,
+.review-form .btn {
+  margin-top: 24px;
+  width: 100%;
+}
+
 .star-rating {
   border: none;
   padding: 0;
@@ -348,60 +600,183 @@ textarea:focus {
 .star-rating label {
   display: inline-block;
   font-weight: 400;
-  margin: 0 16px 0 4px;
+  margin: 0 14px 0 4px;
 }
 
-/* Message shown after submitting a form (used in Milestone 7) */
 .form-status {
   margin-top: 12px;
   font-weight: 500;
 }
 
-address {
-  font-style: normal;  /* browsers make <address> italic by default */
-}
 
-
-/* ---------- 13. FOOTER ---------- */
+/* ---------- 18. FOOTER (Grid: 4 columns) ---------- */
 .site-footer {
   background-color: var(--cocoa);
   color: var(--sand);
-  text-align: center;
-  padding: 48px 24px;
-  font-size: 0.9rem;
+  padding: 72px max(24px, calc((100% - var(--max-width)) / 2)) 32px;
+  font-size: 0.95rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 40px;
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--ivory);
+  line-height: 1;
+}
+
+.footer-logo small {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #D9BE8C;
+}
+
+.footer-title {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #D9BE8C;   /* light gold: readable on cocoa */
+  margin-bottom: 18px;
+}
+
+.site-footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.site-footer li {
+  margin-bottom: 10px;
 }
 
 .site-footer a {
   color: var(--sand);
+  text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: var(--gold);
+  color: #D9BE8C;
 }
 
-.footer-brand strong {
-  font-family: var(--font-heading);
-  font-size: 1.4rem;
-  color: var(--ivory);
+.footer-bottom {
+  margin: 48px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid rgba(237, 228, 216, 0.2);
+  text-align: center;
+  font-size: 0.85rem;
 }
 
 
-/* ---------- 14. FLOATING WHATSAPP BUTTON ---------- */
+/* ---------- 19. FLOATING WHATSAPP BUTTON ---------- */
 .whatsapp-float {
-  position: fixed;       /* stays in place while you scroll */
-  right: 20px;
-  bottom: 20px;
-  background-color: #1F7A4D;  /* WhatsApp-style green */
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background-color: #1F7A4D;
   color: var(--white);
-  padding: 14px 20px;
-  border-radius: 40px;
-  text-decoration: none;
-  font-weight: 500;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
-  z-index: 100;          /* sits on top of everything else */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  transition: transform 0.2s ease;
 }
 
 .whatsapp-float:hover {
-  background-color: var(--cocoa);
   color: var(--white);
+  transform: scale(1.08);
+}
+
+
+/* =========================================================
+   20. MEDIA QUERIES: change the layout on smaller screens
+   ========================================================= */
+
+/* ----- Tablets and small laptops (900px and below) ----- */
+@media (max-width: 900px) {
+
+  /* Logo and cart on top, menu becomes a neat swipeable row underneath */
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .main-nav {
+    order: 3;                 /* move menu to its own line below */
+    width: 100%;
+    overflow-x: auto;         /* swipe sideways on small screens */
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar { display: none; }
+
+  .nav-links {
+    gap: 26px;
+    white-space: nowrap;
+    padding-bottom: 4px;
+  }
+
+  .occasion-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .about,
+  .reviews-wrap,
+  .contact-wrap { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ----- Phones (600px and below) ----- */
+@media (max-width: 600px) {
+  :root { --space-section: 64px; }
+
+  body { font-size: 16px; }
+
+  .logo-circle { width: 46px; height: 46px; font-size: 1.5rem; }
+  .logo-text { font-size: 1.6rem; }
+
+  /* On phones the fade goes top-to-bottom so text sits over the soft part */
+  .hero {
+    min-height: 88vh;
+    align-items: flex-end;
+    padding-bottom: 56px;
+    background-image:
+      linear-gradient(180deg, rgba(247, 242, 234, 0.35) 0%, rgba(247, 242, 234, 0.85) 45%, rgba(247, 242, 234, 0.98) 100%),
+      url("images/hero.jpg");
+    background-position: 70% top;
+  }
+
+  .hero-buttons { flex-direction: column; }
+  .hero-buttons .btn { width: 100%; }
+
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .card-body { padding: 14px; }
+  .card-body h3 { font-size: 1.2rem; }
+
+  .occasion-grid { gap: 14px; }
+  .tile-title { font-size: 1.4rem; }
+  .tile-text { padding: 40px 14px 14px; }
+
+  .values { grid-template-columns: 1fr; }
+
+  .steps { flex-direction: column; }   /* steps stack on phones */
+
+  .contact-form,
+  .review-form { padding: 22px; }
+
+  .footer-grid { grid-template-columns: 1fr; }
 }
