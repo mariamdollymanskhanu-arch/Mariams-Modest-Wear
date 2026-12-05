@@ -170,11 +170,10 @@ I typed, tested and adjusted the code myself in VS Code. I chose the brand, prod
 
 ## 13. Image Credits
 
-Product and banner photos are from [Unsplash](https://unsplash.com) and [Pexels](https://www.pexels.com), used under their free licences.
-
-*(Photographer names to be added.)*
-
----
+Unsplash: Abayas Boutique, Luthfi Ali Qodri, Redd Francisco
+Pexels: cottonbro studio
+Other product photos were collected from Pinterest for educational purposes only. All rights belong to their original owners.
+Logo: original design by Mariam Dolly Mans-Khanu.
 
 ## 14. Contact
 
