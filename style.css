@@ -17,7 +17,7 @@
   --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Jost', 'Segoe UI', Arial, sans-serif;
 
-  --space-section: 88px;
+  --space-section: 72px;
   --radius: 6px;
   --max-width: 1200px;
 }
@@ -269,7 +269,7 @@ section {
 .section-head {
   text-align: center;
   max-width: 640px;
-  margin: 0 auto 48px;
+  margin: 0 auto 36px;
 }
 
 /* Alternate ivory and sand backgrounds so each section stands apart */
@@ -436,12 +436,50 @@ section {
 }
 
 
-/* ---------- 12. REVIEWS ---------- */
+/* ---------- 12. REVIEWS: summary card + form side by side ---------- */
 .reviews-wrap {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 32px;
+  align-items: stretch;      /* both boxes the same height */
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.reviews-summary {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(74, 58, 50, 0.06);
+}
+
+.rating-big {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.rating-stars {
+  color: var(--gold);
+  font-size: 1.6rem;
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+
+.rating-count {
+  font-weight: 500;
+  color: var(--gold-dark);
+  margin-bottom: 20px;
+}
+
+.reviews-list {
+  border-top: 1px solid var(--sand);
+  padding-top: 20px;
 }
 
 
@@ -475,67 +513,87 @@ section {
 }
 
 
-/* ---------- 14. HOW TO ORDER (Flexbox: 3 steps in a row) ---------- */
+/* ---------- 14-15. CUSTOMER CARE: compact steps + help panels ---------- */
+.care {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.how-to-order {
+  max-width: 1000px;
+  margin: 0 auto 40px;
+}
+
+.care-subtitle {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+/* Three small steps in one row (Flexbox) */
 .steps {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
-  gap: 28px;
+  gap: 16px;
 }
 
 .steps li {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   background-color: var(--white);
+  border: 1px solid var(--sand);
   border-radius: var(--radius);
-  padding: 32px 24px;
-  text-align: center;
+  padding: 16px 18px;
+}
+
+.steps h4 {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin: 0 0 2px;
+}
+
+.steps p {
+  margin: 0;
+  font-size: 0.92rem;
 }
 
 .step-number {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border: 1.5px solid var(--gold);
   border-radius: 50%;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   color: var(--gold-dark);
-  margin-bottom: 16px;
 }
 
-
-/* ---------- 15. CUSTOMER CARE (how to order + fold-open panels) ---------- */
-.how-to-order {
-  margin-bottom: 56px;
-}
-
-.care-subtitle {
-  text-align: center;
-  font-size: 1.9rem;
-  margin-bottom: 28px;
-}
-
-.steps li {
-  border: 1px solid var(--sand);
-}
-
+/* Help panels in two columns (Grid) */
 .care-list {
-  max-width: 800px;
+  max-width: 1000px;
   margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  align-items: start;
 }
 
 .care-list details {
   border-bottom: 1px solid #DCD0C0;
-  padding: 18px 4px;
+  padding: 14px 4px;
 }
 
 .care-list summary {
   cursor: pointer;
   font-family: var(--font-heading);
-  font-size: 1.5rem;
+  font-size: 1.3rem;
   font-weight: 600;
   list-style: none;
   display: flex;
@@ -545,11 +603,10 @@ section {
 
 .care-list summary::-webkit-details-marker { display: none; }
 
-/* + sign that turns into − when open */
 .care-list summary::after {
   content: "+";
   color: var(--gold-dark);
-  font-size: 1.8rem;
+  font-size: 1.5rem;
 }
 
 .care-list details[open] summary::after {
@@ -558,7 +615,8 @@ section {
 
 .care-list details p,
 .care-list details ul {
-  margin-top: 14px;
+  margin-top: 10px;
+  font-size: 0.95rem;
 }
 
 
@@ -584,7 +642,7 @@ address {
 .review-form {
   background-color: var(--white);
   border-radius: var(--radius);
-  padding: 32px;
+  padding: 28px 32px;
   box-shadow: 0 2px 12px rgba(74, 58, 50, 0.06);
 }
 
@@ -592,7 +650,7 @@ label,
 legend {
   display: block;
   font-weight: 500;
-  margin: 16px 0 6px;
+  margin: 14px 0 6px;
 }
 
 input[type="text"],
@@ -628,10 +686,23 @@ textarea:focus {
   margin: 0;
 }
 
+/* Rating choices in one tidy row */
+.star-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 4px;
+}
+
+.star-rating legend {
+  width: 100%;
+}
+
 .star-rating label {
   display: inline-block;
   font-weight: 400;
-  margin: 0 14px 0 4px;
+  margin: 0 12px 0 2px;
+  white-space: nowrap;
 }
 
 .form-status {
@@ -786,6 +857,8 @@ textarea:focus {
   .reviews-wrap,
   .contact-wrap { grid-template-columns: 1fr; }
 
+  .steps li { padding: 14px; }
+
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
@@ -812,6 +885,7 @@ textarea:focus {
   .values { grid-template-columns: 1fr; }
 
   .steps { flex-direction: column; }   /* steps stack on phones */
+  .care-list { grid-template-columns: 1fr; }
 
   .contact-form,
   .review-form { padding: 22px; }
