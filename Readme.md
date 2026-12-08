@@ -2,16 +2,16 @@
 
 > *Modest in every detail. Elegant at every moment.*
 
-A responsive online boutique website for **Mariam's Modest Wear**, a modest fashion brand based in Freetown, Sierra Leone. Customers can browse elegant, affordable outfits with prices in NLe, filter the collection, leave reviews, and order easily through WhatsApp or the contact form.
+A responsive online boutique website for **Mariam's Modest Wear**, a modest fashion brand based in Freetown, Sierra Leone. Customers can browse elegant, affordable outfits with prices in NLe, filter the collection by category or occasion, add items to a cart, check out through WhatsApp, leave reviews, and send enquiries.
 
 This is my capstone project for the Ruqayyah Foundation Web Development course (12 lessons).
 
 | | |
 | --- | --- |
 | **Developer** | Mariam Dolly Mans-Khanu |
-| **Live website** | *Coming in Milestone 11 (Deploy & QA)*, e.g. `https://mariams-modest-wear.vercel.app` |
-| **GitHub repository** | https://github.com/mariamdollymanskhanu-arch/Mariam's Modest Wear |
-| **Status** | In progress: Milestone 3 of 12 completed |
+| **Live website** | *Coming in Milestone 11 (Deploy & QA)* |
+| **GitHub repository** | https://github.com/mariamdollymanskhanu-arch/Mariams-Modest-Wear |
+| **Status** | In progress: Milestone 9 of 12 completed |
 
 ---
 
@@ -22,16 +22,13 @@ This is my capstone project for the Ruqayyah Foundation Web Development course (
 | **Project name** | Mariam's Modest Wear |
 | **Audience** | Hijabis and women who love modest fashion in Freetown and across Sierra Leone, including students, working women, brides and Eid shoppers |
 | **Main goal** | Show elegant, affordable modest outfits and make it easy to order through WhatsApp or the contact form |
-| **Main sections** | Home, Signature Edit, Collection, Reviews, Contact |
-| **Extra sections** | Shop by Occasion, About, How to Order |
+| **Sections** | Home, Signature Edit, Occasions, Collection, About, Reviews, Customer Care, Contact |
 
 ---
 
 ## 2. Why I Chose This Project
 
-I chose a modest fashion website because it is a real need I see around me. Many hijabis in Sierra Leone want to look stylish and professional at college, at work, at weddings and during Eid, but finding modest outfits that are both **elegant and affordable** is hard. Most small boutiques sell only through WhatsApp statuses and social media, where prices get lost and it is difficult to see the full range.
-
-I wanted to build something I care about, that a real business could actually use, and that shows modest fashion can be classy and confident.
+Many hijabis in Sierra Leone want to look stylish and professional at college, at work, at weddings and during Eid, but finding modest outfits that are both **elegant and affordable** is hard. Most small boutiques sell only through WhatsApp statuses and social media, where prices get lost and it is difficult to see the full range. I wanted to build something I care about, that a real business could use, and that shows modest fashion can be classy and confident.
 
 ---
 
@@ -39,12 +36,13 @@ I wanted to build something I care about, that a real business could actually us
 
 | Problem | How the website solves it |
 | --- | --- |
-| Hard to find modest outfits that still look stylish | Outfits are grouped by occasion: Weddings, Eid, Iftar & Islamic events, Work, College and Everyday |
+| Hard to find modest outfits that still look stylish | Outfits are grouped by occasion: Weddings, Eid, Iftar, Work, College and Everyday |
 | Prices and products get lost in WhatsApp chats | Every product is shown in one place with a photo and a clear price in NLe |
-| Customers are unsure how to order or pay | A clear "How to Order" section explains delivery, pickup, Orange Money, Afrimoney and cash |
-| Enquiries get forgotten | Contact form messages are saved in a database (Supabase) |
-| New customers can't tell if the shop is trustworthy | Customers can rate products (1–5 stars) and leave honest reviews |
-| Most customers shop on their phones | The site is mobile-first and responsive on every screen size |
+| Ordering is slow and confusing | A cart totals the order and sends the full list to Mariam on WhatsApp in one tap |
+| Customers are unsure how to pay or get delivery | Customer Care explains delivery, pickup, Orange Money, Afrimoney and cash |
+| Enquiries get forgotten | The contact form checks details and (from Milestone 10) saves every message in a database |
+| New customers can't tell if the shop is trustworthy | Customers can leave star ratings and honest reviews |
+| Most customers shop on their phones | Mobile-first, responsive design with a phone menu |
 
 ---
 
@@ -53,29 +51,28 @@ I wanted to build something I care about, that a real business could actually us
 - **College hijabis** who want modest, comfortable outfits for lectures
 - **Working women** who want to look modest and professional at the office
 - **Brides and wedding guests** looking for elegant occasion wear
-- **Eid, Iftar and Islamic event shoppers** who need special-occasion outfits
+- **Eid, Iftar and Islamic event shoppers**
 - **Any woman who loves modest fashion**, anywhere in Sierra Leone
 
 ---
 
 ## 5. Features
 
-- Announcement bar with delivery and payment information
-- Clear navigation linking to every section
-- Hero section with "Shop the Collection" and "Order on WhatsApp" buttons
-- **Signature Edit**: handpicked featured pieces
-- **Shop by Occasion**: Weddings, Eid, Iftar, Work, College, Everyday
-- **Collection** with category filter buttons *(Milestone 7)*
-- **"Order on WhatsApp"** button on each product, with the product name and price already typed *(Milestone 7)*
-- **Customer reviews** with 1–5 star ratings, saved to the database *(Milestones 3, 7, 10)*
-- **Contact / enquiry form** with validation and a thank-you message *(Milestones 3, 7, 10)*
-- Products loaded from a Supabase database, with loading and error messages *(Milestone 10)*
+- Sticky header with an original SVG logo, navigation and a cart icon with item counter
+- Phone menu (☰) that opens and closes with JavaScript
+- Hero section with an arched photo and "Shop Now" / "Explore Abayas" buttons
+- **Signature Edit**: four handpicked featured pieces
+- **Shop by Occasion** photo tiles that filter the collection
+- **Collection** built by JavaScript from one product array (`renderServices`), with category filter buttons
+- **Shopping cart**: add, increase, decrease and remove items, total in NLe, saved after refresh
+- **Checkout on WhatsApp**: sends the full order list and total to Mariam
+- **Customer reviews** with 1–5 star ratings and an average score
+- **Contact form** with Sierra Leone phone validation and a clear thank-you message (`saveMessage`)
+- **Customer Care**: How to Order, Track an Order, Delivery & Returns, Privacy Policy, Terms & Conditions
 - Floating WhatsApp chat button
-- Fully responsive on phone, tablet and desktop *(Milestone 5)*
+- Fully responsive on phone, tablet and desktop
 
-**Products offered:** abayas, modest dresses, wide-leg trousers, long-sleeved shirts, long tops, co-ord sets, hijabs (jersey, chiffon, modal) and hijab accessories. Prices range from NLe 75 to NLe 1,250.
-
-**Why there is no online checkout:** most customers in Sierra Leone order small boutique items through WhatsApp and pay with Orange Money, Afrimoney or cash. The site supports the way customers actually buy, instead of a card checkout few would use.
+**Why WhatsApp checkout instead of card payment:** most customers in Sierra Leone order boutique items through WhatsApp and pay with Orange Money, Afrimoney or cash. The site supports the way customers actually buy.
 
 ---
 
@@ -83,45 +80,43 @@ I wanted to build something I care about, that a real business could actually us
 
 | Tool | What I used it for |
 | --- | --- |
-| **HTML5** | Page structure and semantic elements (`header`, `nav`, `main`, `section`, `article`, `footer`) and forms |
-| **CSS3** | Colours, fonts, spacing, Flexbox, CSS Grid and media queries for a responsive layout |
-| **JavaScript** | Mobile menu, category filters, WhatsApp order links, form validation and database connection |
-| **Supabase** | Online database storing products (`services`), contact messages (`messages`) and reviews (`reviews`) |
-| **Git & GitHub** | Version control: saving the project history with meaningful commits |
-| **Vercel** | Free hosting to publish the website on a public URL |
-| **VS Code + Live Server** | Code editor and live preview while building |
+| **HTML5** | Page structure, semantic elements (`header`, `nav`, `main`, `section`, `article`, `footer`) and forms |
+| **CSS3** | Colours, fonts, spacing, Flexbox, CSS Grid, media queries and animations |
+| **JavaScript** | Product rendering, filters, cart, WhatsApp checkout, phone menu and form validation |
+| **Supabase** | Online database for products, contact messages and reviews *(Milestone 10)* |
+| **Git & GitHub** | Version control with meaningful commits for every milestone |
+| **Vercel** | Free hosting on a public URL *(Milestone 11)* |
+| **VS Code + Live Server** | Code editor and live preview |
 | **Google Fonts** | Cormorant Garamond (headings) and Jost (body text) |
-| **Unsplash / Pexels** | Free, high-quality fashion photos |
 | **Claude (AI assistant)** | Planning, explanations and code suggestions (see AI-Use Note) |
 
 ---
 
 ## 7. Visual Identity
 
-I chose a warm, elegant palette with **gold as the signature accent**. Gold represents celebration (Eid and weddings) and luxury, while the ivory and cocoa keep the design calm, classy and easy to read.
+A warm, elegant palette with **gold as the signature accent**. Gold represents celebration (Eid and weddings) and luxury; ivory and cocoa keep the design calm, classy and easy to read.
 
 | Colour | Hex | Where it is used | Why I chose it |
 | --- | --- | --- | --- |
 | Ivory Silk | `#F7F2EA` | Page background | Soft and warm; lets the clothes stand out |
-| Cocoa | `#4A3A32` | Text, buttons, announcement bar, footer | Classic and grounded, like a black abaya but warmer; very readable |
-| Soft Gold | `#B08D57` | Small headings, borders, icons, hover effects | Elegance and celebration without being loud |
-| Sand | `#EDE4D8` | Cards and section backgrounds | Gently separates sections |
+| Cocoa | `#4A3A32` | Text, buttons, footer | Classic and grounded, like a black abaya but warmer |
+| Soft Gold | `#B08D57` | Labels, borders, logo, stars | Elegance and celebration without being loud |
+| Sand | `#EDE4D8` | Alternate section backgrounds | Gently separates sections |
 
-**Fonts:** *Cormorant Garamond* gives headings an elegant, boutique feel. *Jost* keeps body text clean and easy to read on phones.
-
-**Accessibility:** cocoa text on ivory has strong contrast. Gold is only used for large headings and decoration, never for small text.
+**Fonts:** *Cormorant Garamond* gives headings a boutique feel; *Jost* keeps body text clean on phones.
+**Accessibility:** strong text contrast, alt text on every product photo, labels on every form field, keyboard focus outlines and screen-reader labels on icon buttons.
 
 ---
 
 ## 8. Project Structure
 
 ```
-MARIAM'S-MODEST-WEAR/
+Mariams-Modest-Wear/
 ├── index.html    → page structure and content
-├── style.css     → all styling (Milestone 4)
-├── script.js     → all JavaScript (Milestone 6)
+├── style.css     → all styling and responsive layout
+├── script.js     → product data and all interaction
 ├── README.md     → this file
-└── images/       → product and banner photos
+└── images/       → 18 compressed product and banner photos
 ```
 
 ---
@@ -142,40 +137,60 @@ MARIAM'S-MODEST-WEAR/
 | 1 | Choose the project (project brief) | ✅ Done |
 | 2 | Build the HTML structure | ✅ Done |
 | 3 | Improve semantics and add forms | ✅ Done |
-| 4 | Add a visual identity | ⏳ Next |
-| 5 | Make it responsive | ⬜ |
-| 6 | Prepare for JavaScript | ⬜ |
-| 7 | Add meaningful interaction | ⬜ |
-| 8 | Git and GitHub | ⬜ |
-| 9 | AI-rebuilt capstone (RISEN prompt) | ⬜ |
-| 10 | Connect to a database (Supabase) | ⬜ |
+| 4 | Add a visual identity | ✅ Done |
+| 5 | Make it responsive | ✅ Done |
+| 6 | Prepare for JavaScript | ✅ Done |
+| 7 | Add meaningful interaction | ✅ Done |
+| 8 | Git and GitHub | ✅ Done |
+| 9 | AI-rebuilt capstone (RISEN prompt) | ✅ Done |
+| 10 | Connect to a database (Supabase) | ⏳ Next |
 | 11 | Deploy and QA | ⬜ |
 | 12 | Final submission and presentation | ⬜ |
 
 ---
 
-## 11. AI-Use Note
+## 11. AI Workflow: RISEN Prompt
 
-I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer during this project. It helped me plan the project, explained each web development concept step by step, and suggested code for each milestone.
+I used this RISEN prompt to guide the AI-assisted rebuild of my capstone:
 
-I typed, tested and adjusted the code myself in VS Code. I chose the brand, products, prices, colours and content, and I can explain every part of the code. Where AI suggestions did not fit my project, I changed them. I did not use AI to write fake customer reviews: all reviews on the site come from real people.
-
----
-
-## 12. Challenges and Solutions
-
-*(To be completed as I build: one real challenge I faced and how I solved it.)*
+- **Role:** Act as a patient web development tutor and senior front-end developer.
+- **Instructions:** Help me rebuild my capstone website, Mariam's Modest Wear, using only HTML, CSS and plain JavaScript, explaining every part in simple words so I can present it.
+- **Steps:** (1) Store all products in one JavaScript array. (2) Write a `renderServices` function that builds the product cards from that array. (3) Add category and occasion filters. (4) Handle the contact form with a `saveMessage` function that validates the fields and shows a thank-you message. (5) Keep all JavaScript in `script.js`.
+- **End goal:** A clean, responsive, accessible boutique website that I fully understand and that is ready to connect to a Supabase database in Lesson 10.
+- **Narrowing:** No frameworks or libraries; prices in NLe; Sierra Leone phone numbers; WhatsApp checkout instead of card payment; beginner-friendly comments; no code I cannot explain.
 
 ---
 
-## 13. Image Credits
+## 12. AI-Use Note
 
-Unsplash: Abayas Boutique, Luthfi Ali Qodri, Redd Francisco
-Pexels: cottonbro studio
-Other product photos were collected from Pinterest for educational purposes only. All rights belong to their original owners.
-Logo: original design by Mariam Dolly Mans-Khanu.
+I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer. It helped me plan the project, explained each concept step by step, and suggested code for each milestone.
 
-## 14. Contact
+**What the generated code does:** the product list comes from one JavaScript array and is displayed by `renderServices`, which also powers the category filters and the cart. The contact form is handled by `saveMessage`, which checks the details and shows a thank-you message.
+
+**What I decided and changed myself:** I chose the brand, products, prices, colours and all photos, and I directed many changes to the design: removing the long menu, adding a cart and Customer Care section, placing the reviews beside the form, compressing sections, replacing photos with Black models and removing unsuitable images. I typed and tested every change in VS Code and can explain every part of the code. I did not use AI to write customer reviews; all reviews come from real visitors.
+
+---
+
+## 13. Challenges and Solutions
+
+| Challenge | How I solved it |
+| --- | --- |
+| Images did not appear on the page | Windows was hiding file extensions, so files were really named `hero.jpg.jpeg`. I found the real names in VS Code and renamed them. |
+| GitHub upload kept failing (error 408) | My photos were several MB each. I compressed all 18 photos to about 1.3 MB in total and committed again. |
+| The site had 337 errors after an update | I had pasted JavaScript into `style.css`. I learned to check the file name and first line before pasting. |
+
+---
+
+## 14. Image Credits
+
+- Unsplash: Abayas Boutique, Luthfi Ali Qodri, Redd Francisco
+- Pexels: cottonbro studio
+- Other product photos were collected from Pinterest for educational purposes only. All rights belong to their original owners.
+- Logo: original SVG design by Mariam Dolly Mans-Khanu.
+
+---
+
+## 15. Contact
 
 **Mariam's Modest Wear**
 📍 Mongegba Garage, off Grafton, Freetown, Sierra Leone
