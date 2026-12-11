@@ -10,7 +10,7 @@
   --ivory: #F7F2EA;      /* page background */
   --cocoa: #4A3A32;      /* main text, buttons, footer */
   --gold: #B08D57;       /* accent: labels, borders, hovers */
-  --gold-dark: #8C6D3F;  /* darker gold for small gold text (better contrast) */
+  --gold-dark: #7A5C30;  /* deeper gold for small text: passes WCAG AA contrast */
   --sand: #EDE4D8;       /* cards and section backgrounds */
   --white: #FFFFFF;
 
@@ -46,6 +46,24 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
+}
+
+/* "Skip to main content" link: hidden until a keyboard user presses Tab */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  background-color: var(--cocoa);
+  color: var(--ivory);
+  padding: 10px 18px;
+  border-radius: var(--radius);
+  z-index: 400;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+  color: var(--ivory);
 }
 
 /* Hidden on screen but still read by screen readers and Google */

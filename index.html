@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mariam's Modest Wear | Elegant Modest Fashion in Freetown</title>
 
+  <!-- Description shown in Google results and when the link is shared -->
+  <meta name="description" content="Elegant, affordable modest fashion in Freetown, Sierra Leone: abayas, kaftans, workwear and hijabs for college, work, weddings, Eid and Iftar. Order on WhatsApp, pay with Orange Money, Afrimoney or cash.">
+  <meta name="theme-color" content="#4A3A32">
+
+  <!-- Preview card when the link is shared on WhatsApp or Facebook -->
+  <meta property="og:title" content="Mariam's Modest Wear">
+  <meta property="og:description" content="Modest in every detail. Elegant at every moment. Abayas, kaftans, workwear and hijabs delivered across Sierra Leone.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="images/hero.jpg">
+
+  <!-- Browser tab icon: the gold M logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F7F2EA' stroke='%238C6D3F' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%238C6D3F'%3EM%3C/text%3E%3C/svg%3E">
+
   <!-- Google Fonts: Cormorant Garamond (headings) + Jost (body text) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,10 +34,13 @@
 </head>
 <body>
 
+  <!-- Lets keyboard users jump straight past the menu (accessibility) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- ===== ANNOUNCEMENT BAR ===== -->
-  <div class="announcement">
+  <aside class="announcement" aria-label="Shop announcement">
     <p>Delivery across Sierra Leone · Pickup in Freetown · Orange Money &amp; Afrimoney accepted</p>
-  </div>
+  </aside>
 
   <!-- ===== HEADER: logo + navigation + cart ===== -->
   <header class="site-header">
@@ -36,7 +52,7 @@
         <span></span><span></span><span></span>
       </button>
 
-      <a href="#home" class="logo" aria-label="Mariam's Modest Wear, back to top">
+      <a href="#home" class="logo">
         <!-- Original logo mark: gold circle, olive branches and the letter M -->
         <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="1.2"/>
@@ -73,7 +89,8 @@
       </nav>
 
       <!-- Cart button (the cart opens with JavaScript in Milestone 7) -->
-      <button type="button" class="cart-btn" id="cart-btn" aria-label="Open shopping cart">
+      <button type="button" class="cart-btn" id="cart-btn">
+        <span class="visually-hidden">Open cart. Items in cart:</span>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7z"/>
@@ -86,7 +103,7 @@
   </header>
 
   <!-- ===== MAIN ===== -->
-  <main>
+  <main id="main-content">
 
     <!-- 1. HERO: text + photo (photo goes behind the text on phones) -->
     <section id="home" class="hero">
@@ -117,7 +134,7 @@
 
       <div class="product-grid">
         <article class="product-card">
-          <img src="images/safiya-abaya.jpg" alt="Olive green open abaya with gold heart-shaped trim on the front and sleeves">
+          <img loading="lazy" src="images/safiya-abaya.jpg" alt="Olive green open abaya with gold heart-shaped trim on the front and sleeves">
           <div class="card-body">
             <h3>Safiya Gold-Trim Abaya</h3>
             <p>Olive open abaya with hand-finished gold trim. Perfect for Eid and weddings.</p>
@@ -127,7 +144,7 @@
         </article>
 
         <article class="product-card">
-          <img src="images/amira-abaya.jpg" alt="Blush pink belted abaya with delicate embroidery and a flowing skirt">
+          <img loading="lazy" src="images/amira-abaya.jpg" alt="Blush pink belted abaya with delicate embroidery and a flowing skirt">
           <div class="card-body">
             <h3>Amira Embroidered Blush Abaya</h3>
             <p>Soft blush chiffon with floral embroidery and a tie belt. Made for special days.</p>
@@ -137,7 +154,7 @@
         </article>
 
         <article class="product-card">
-          <img src="images/khadija-kaftan.jpg" alt="Mauve paisley open abaya worn over a white dress, with a cream clutch bag">
+          <img loading="lazy" src="images/khadija-kaftan.jpg" alt="Mauve paisley open abaya worn over a white dress, with a cream clutch bag">
           <div class="card-body">
             <h3>Khadija Paisley Abaya</h3>
             <p>Soft mauve paisley woven fabric over a white inner dress, graceful for Iftar and Eid.</p>
@@ -147,7 +164,7 @@
         </article>
 
         <article class="product-card">
-          <img src="images/sumayyah-set.jpg" class="pos-top" alt="Brown peplum blouse with a gold brooch worn with beige wide-leg trousers">
+          <img loading="lazy" src="images/sumayyah-set.jpg" class="pos-top" alt="Brown peplum blouse with a gold brooch worn with beige wide-leg trousers">
           <div class="card-body">
             <h3>Sumayyah Work Set</h3>
             <p>Brown peplum blouse with a gold brooch and beige wide-leg trousers.</p>
@@ -167,27 +184,27 @@
 
       <div class="occasion-grid">
         <a href="#collection" class="occasion-tile" data-occasion="Weddings">
-          <img src="images/wedding.jpg" class="pos-top" alt="">
+          <img loading="lazy" src="images/wedding.jpg" class="pos-top" alt="">
           <span class="tile-text"><span class="tile-title">Weddings</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile" data-occasion="Eid">
-          <img src="images/yasmin-abaya.jpg" alt="">
+          <img loading="lazy" src="images/yasmin-abaya.jpg" alt="">
           <span class="tile-text"><span class="tile-title">Eid &amp; Celebrations</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile" data-occasion="Iftar">
-          <img src="images/khadija-kaftan.jpg" alt="">
+          <img loading="lazy" src="images/khadija-kaftan.jpg" alt="">
           <span class="tile-text"><span class="tile-title">Iftar &amp; Islamic Events</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile" data-occasion="Work">
-          <img src="images/work.jpg" alt="">
+          <img loading="lazy" src="images/work.jpg" alt="">
           <span class="tile-text"><span class="tile-title">Work</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile" data-occasion="College">
-          <img src="images/college.jpg" alt="">
+          <img loading="lazy" src="images/college.jpg" alt="">
           <span class="tile-text"><span class="tile-title">College</span><span class="tile-link">Shop now</span></span>
         </a>
         <a href="#collection" class="occasion-tile" data-occasion="Everyday">
-          <img src="images/everyday.jpg" alt="">
+          <img loading="lazy" src="images/everyday.jpg" alt="">
           <span class="tile-text"><span class="tile-title">Everyday</span><span class="tile-link">Shop now</span></span>
         </a>
       </div>
@@ -224,7 +241,7 @@
 
     <!-- 5. ABOUT -->
     <section id="about" class="about">
-      <img src="images/about.jpg" class="pos-bottom"
+      <img loading="lazy" src="images/about.jpg" class="pos-bottom"
            alt="Three women in white, black and grey abayas walking together on sand dunes">
       <div class="about-text">
         <p class="eyebrow">Our story</p>
@@ -270,7 +287,7 @@
           <h3>Leave a Review</h3>
 
           <label for="review-name">Your name</label>
-          <input type="text" id="review-name" name="customer_name" placeholder="e.g. Fatmata K." required>
+          <input type="text" id="review-name" name="customer_name" autocomplete="given-name" placeholder="e.g. Fatmata K." required>
 
           <fieldset class="star-rating">
             <legend>Your rating</legend>
@@ -287,7 +304,7 @@
           </fieldset>
 
           <label for="review-product">What did you buy? (optional)</label>
-          <input type="text" id="review-product" name="product_name" placeholder="e.g. Safiya Gold-Trim Abaya">
+          <input type="text" id="review-product" name="product_name" autocomplete="off" placeholder="e.g. Safiya Gold-Trim Abaya">
 
           <label for="review-comment">Your review</label>
           <textarea id="review-comment" name="comment" rows="4"
@@ -372,13 +389,13 @@
           <h3>Send an Enquiry</h3>
 
           <label for="full-name">Full name</label>
-          <input type="text" id="full-name" name="full_name" placeholder="e.g. Aminata Sesay" required>
+          <input type="text" id="full-name" name="full_name" autocomplete="name" placeholder="e.g. Aminata Sesay" required>
 
           <label for="phone">Phone / WhatsApp number</label>
-          <input type="tel" id="phone" name="phone" placeholder="e.g. 076 123 456" required>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="e.g. 076 123 456" required>
 
           <label for="email">Email (optional)</label>
-          <input type="email" id="email" name="email" placeholder="e.g. aminata@email.com">
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="e.g. aminata@email.com">
 
           <label for="interest">I'm interested in</label>
           <select id="interest" name="interest">
@@ -472,6 +489,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Floating WhatsApp button -->
+  <aside aria-label="WhatsApp chat">
   <a href="https://wa.me/23272320584?text=Hello%20Mariam%2C%20I%20have%20a%20question."
      class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat with Mariam on WhatsApp">
     <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -479,6 +497,7 @@
       <path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.5A8.4 8.4 0 1 1 21 11.5z"/>
     </svg>
   </a>
+  </aside>
 
 </body>
 </html>
