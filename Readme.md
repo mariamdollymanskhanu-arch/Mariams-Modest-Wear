@@ -11,7 +11,7 @@ This is my capstone project for the Ruqayyah Foundation Web Development course (
 | **Developer** | Mariam Dolly Mans-Khanu |
 | **Live website** | https://mariams-modest-wear-capstone.vercel.app |
 | **GitHub repository** | https://github.com/mariamdollymanskhanu-arch/Mariams-Modest-Wear |
-| **Status** | Live: Milestone 11 of 12 completed |
+| **Status** | Complete: all 12 milestones finished ✅ |
 
 ---
 
@@ -146,7 +146,7 @@ Mariams-Modest-Wear/
 | 9 | AI-rebuilt capstone (RISEN prompt) | ✅ Done |
 | 10 | Connect to a database (Supabase) | ✅ Done |
 | 11 | Deploy and QA | ✅ Done |
-| 12 | Final submission and presentation | ⏳ Next |
+| 12 | Final submission and presentation | ✅ Done |
 
 ---
 
@@ -164,7 +164,7 @@ I used this RISEN prompt to guide the AI-assisted rebuild of my capstone:
 
 ## 12. AI-Use Note
 
-I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer. It helped me plan the project, explained each concept step by step, and suggested code for each milestone.
+I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer. It helped me plan the project, explained each concept step by step, and suggested code for each milestone. Claude also helped me prepare the presentation slides and practice questions.
 
 **What the generated code does:** the product list comes from one JavaScript array and is displayed by `renderServices`, which also powers the category filters and the cart. The contact form is handled by `saveMessage`, which checks the details and shows a thank-you message.
 
@@ -172,7 +172,15 @@ I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer.
 
 ---
 
-## 13. Challenges and Solutions
+## 13. Presentation and Next Improvement
+
+- **Presentation:** a 10-slide deck with a live demo of the responsive layout, the cart and WhatsApp checkout, and a message saved to Supabase. The last slide has a QR code to the live site.
+- **Next improvement:** a private admin page where Mariam signs in to add products, change prices and read enquiries without opening Supabase.
+- **Feedback received:** *(to be added after presentation day)*
+
+---
+
+## 14. Challenges and Solutions
 
 | Challenge | How I solved it |
 | --- | --- |
@@ -184,7 +192,7 @@ I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer.
 
 ---
 
-## 14. Image Credits
+## 15. Image Credits
 
 - Unsplash: Abayas Boutique, Luthfi Ali Qodri, Redd Francisco
 - Pexels: cottonbro studio
@@ -193,7 +201,7 @@ I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer.
 
 ---
 
-## 15. Contact
+## 16. Contact
 
 **Mariam's Modest Wear**
 📍 Mongegba Garage, off Grafton, Freetown, Sierra Leone
