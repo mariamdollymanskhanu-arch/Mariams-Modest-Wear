@@ -9,9 +9,9 @@ This is my capstone project for the Ruqayyah Foundation Web Development course (
 | | |
 | --- | --- |
 | **Developer** | Mariam Dolly Mans-Khanu |
-| **Live website** | *Coming in Milestone 11 (Deploy & QA)* |
+| **Live website** | https://mariams-modest-wear-capstone.vercel.app |
 | **GitHub repository** | https://github.com/mariamdollymanskhanu-arch/Mariams-Modest-Wear |
-| **Status** | In progress: Milestone 9 of 12 completed |
+| **Status** | Live: Milestone 11 of 12 completed |
 
 ---
 
@@ -40,7 +40,7 @@ Many hijabis in Sierra Leone want to look stylish and professional at college, a
 | Prices and products get lost in WhatsApp chats | Every product is shown in one place with a photo and a clear price in NLe |
 | Ordering is slow and confusing | A cart totals the order and sends the full list to Mariam on WhatsApp in one tap |
 | Customers are unsure how to pay or get delivery | Customer Care explains delivery, pickup, Orange Money, Afrimoney and cash |
-| Enquiries get forgotten | The contact form checks details and (from Milestone 10) saves every message in a database |
+| Enquiries get forgotten | The contact form checks details and saves every message in the Supabase database |
 | New customers can't tell if the shop is trustworthy | Customers can leave star ratings and honest reviews |
 | Most customers shop on their phones | Mobile-first, responsive design with a phone menu |
 
@@ -83,9 +83,9 @@ Many hijabis in Sierra Leone want to look stylish and professional at college, a
 | **HTML5** | Page structure, semantic elements (`header`, `nav`, `main`, `section`, `article`, `footer`) and forms |
 | **CSS3** | Colours, fonts, spacing, Flexbox, CSS Grid, media queries and animations |
 | **JavaScript** | Product rendering, filters, cart, WhatsApp checkout, phone menu and form validation |
-| **Supabase** | Online database for products, contact messages and reviews *(Milestone 10)* |
+| **Supabase** | Online database: `services` (products), `messages` (enquiries) and `reviews`, protected by Row Level Security |
 | **Git & GitHub** | Version control with meaningful commits for every milestone |
-| **Vercel** | Free hosting on a public URL *(Milestone 11)* |
+| **Vercel** | Free hosting; redeploys automatically after every push to GitHub |
 | **VS Code + Live Server** | Code editor and live preview |
 | **Google Fonts** | Cormorant Garamond (headings) and Jost (body text) |
 | **Claude (AI assistant)** | Planning, explanations and code suggestions (see AI-Use Note) |
@@ -116,6 +116,7 @@ Mariams-Modest-Wear/
 ├── style.css     → all styling and responsive layout
 ├── script.js     → product data and all interaction
 ├── README.md     → this file
+├── QA-CHECKLIST.md → accessibility and testing checklist
 └── images/       → 18 compressed product and banner photos
 ```
 
@@ -143,9 +144,9 @@ Mariams-Modest-Wear/
 | 7 | Add meaningful interaction | ✅ Done |
 | 8 | Git and GitHub | ✅ Done |
 | 9 | AI-rebuilt capstone (RISEN prompt) | ✅ Done |
-| 10 | Connect to a database (Supabase) | ⏳ Next |
-| 11 | Deploy and QA | ⬜ |
-| 12 | Final submission and presentation | ⬜ |
+| 10 | Connect to a database (Supabase) | ✅ Done |
+| 11 | Deploy and QA | ✅ Done |
+| 12 | Final submission and presentation | ⏳ Next |
 
 ---
 
@@ -178,6 +179,8 @@ I used **Claude** (an AI assistant by Anthropic) as a tutor and pair programmer.
 | Images did not appear on the page | Windows was hiding file extensions, so files were really named `hero.jpg.jpeg`. I found the real names in VS Code and renamed them. |
 | GitHub upload kept failing (error 408) | My photos were several MB each. I compressed all 18 photos to about 1.3 MB in total and committed again. |
 | The site had 337 errors after an update | I had pasted JavaScript into `style.css`. I learned to check the file name and first line before pasting. |
+| Reviews disappeared after refreshing | They were only stored in the page's memory. I connected Supabase so reviews are saved in the `reviews` table for every visitor. |
+| The site could show a blank page if the database was down | I added a 4-second time limit and a backup product list, with clear error messages. |
 
 ---
 

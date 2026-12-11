@@ -1,7 +1,7 @@
 # QA & Accessibility Checklist: Mariam's Modest Wear
 
 Milestone 11: Deploy and QA
-Live URL: *(add after deploying)*
+Live URL: https://mariams-modest-wear-capstone.vercel.app
 Tested by: Mariam Dolly Mans-Khanu
 
 ---
