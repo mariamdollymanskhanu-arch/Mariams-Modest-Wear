@@ -58,14 +58,14 @@ Tested by: Mariam Dolly Mans-Khanu
 
 | Device / browser | Result |
 | --- | --- |
-| Android phone, Chrome | ⬜ |
-| Laptop, Chrome | ⬜ |
-| Laptop, Microsoft Edge | ⬜ |
-| Chrome DevTools at 390px, 768px and 1440px | ⬜ |
+| Android phone, Chrome | ✅ |
+| Laptop, Chrome | ✅ |
+| Laptop, Microsoft Edge | ✅ |
+| Chrome DevTools at 390px, 768px and 1440px | ✅ |
 
 ## 6. Console
 
 | Check | Result |
 | --- | --- |
-| No red errors in the Console on the live site | ⬜ |
-| "Loaded 12 products from Supabase." appears | ⬜ |
+| No red errors in the Console on the live site | ✅ |
+| "Loaded 12 products from Supabase." appears | ✅ |
