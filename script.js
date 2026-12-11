@@ -6,7 +6,24 @@
      - Category & occasion filters
      - Shopping cart with WhatsApp checkout
      - Contact form (saveMessage) and review form with validation
+   Milestone 10: Supabase database
+     - Products load from the "services" table (with loading and error states)
+     - Contact form saves to the "messages" table
+     - Reviews load from and save to the "reviews" table
    ========================================================= */
+
+
+// ---------- 0. SUPABASE CONNECTION ----------
+// Only the Project URL and the PUBLISHABLE key go here. Both are safe to be public:
+// Row Level Security (RLS) in the database decides what visitors may do.
+// Never put the secret key or the database password in this file.
+const SUPABASE_URL = "https://ahwmjmldlmyqekoyvvhw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_4EcE3HtQK9UPsFooeqKa9A_fr4bBSuX";
+
+// window.supabase comes from the Supabase library loaded in index.html
+const supabaseClient = window.supabase
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
 
 
 // ---------- 1. CONNECTION CHECK ----------
@@ -30,11 +47,11 @@ const contactInfo = {
 };
 
 
-// ---------- 3. ARRAY OF OBJECTS: all products ----------
+// ---------- 3. ARRAY OF OBJECTS: backup copy of all products ----------
 // An ARRAY is a list. Each item in this list is an OBJECT describing one product.
-// Keeping products here (instead of typing them into HTML) means one list
-// can build the whole Collection, power the filters and fill the cart.
-const products = [
+// Since Milestone 10 the real list comes from the Supabase "services" table.
+// This copy is only used if the database cannot be reached, so the shop never shows a blank page.
+const backupProducts = [
   {
     id: 1,
     name: "Safiya Gold-Trim Abaya",
@@ -172,7 +189,18 @@ const products = [
 ];
 
 
+// The list the page actually uses. It is filled by loadServices() below.
+let products = backupProducts;
+
+
 // ---------- 4. HELPER FUNCTIONS ----------
+
+// Makes text safe to put inside HTML (stops anyone injecting code)
+function escapeHTML(text) {
+  const div = document.createElement("div");
+  div.textContent = text == null ? "" : String(text);
+  return div.innerHTML;
+}
 
 // Turns a number into a price, e.g. 1250 -> "NLe 1,250"
 function formatPrice(amount) {
@@ -259,16 +287,75 @@ function renderServices(list) {
     const imageClass = product.position ? "pos-" + product.position : "";
 
     card.innerHTML = `
-      <img src="${product.image}" alt="${product.alt}" class="${imageClass}" loading="lazy">
+      <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.alt)}" class="${imageClass}" loading="lazy">
       <div class="card-body">
-        <p class="card-category">${product.category}</p>
-        <h3>${product.name}</h3>
+        <p class="card-category">${escapeHTML(product.category)}</p>
+        <h3>${escapeHTML(product.name)}</h3>
         <p class="price">${formatPrice(product.price)}</p>
         <button type="button" class="btn btn-small add-to-cart" data-id="${product.id}">Add to Cart</button>
       </div>
     `;
     productList.appendChild(card);
   });
+}
+
+
+/* =========================================================
+   7b. loadServices(): get the products from Supabase
+   ========================================================= */
+
+// Stops waiting after a few seconds, so customers never stare at "Loading…" for long
+function withTimeout(promise, milliseconds) {
+  const timer = new Promise(function (resolve, reject) {
+    setTimeout(function () {
+      reject(new Error("The database took too long to answer"));
+    }, milliseconds);
+  });
+  return Promise.race([promise, timer]);
+}
+
+// Turns one database row into the product shape the page uses
+function rowToProduct(row) {
+  return {
+    id: row.id,
+    name: row.name,
+    category: row.category,
+    occasions: row.occasions || [],
+    price: Number(row.price_nle),
+    image: row.image_url,
+    alt: row.alt_text,
+    description: row.description,
+    featured: row.is_featured,
+    position: row.image_position
+  };
+}
+
+async function loadServices() {
+  // LOADING STATE: shown while we wait for the database
+  productList.innerHTML = '<p class="loading-message">Loading collection…</p>';
+
+  try {
+    if (!supabaseClient) throw new Error("Supabase library did not load");
+
+    const { data, error } = await withTimeout(
+      supabaseClient.from("services").select("*").order("id"),
+      4000
+    );
+
+    if (error) throw error;
+    if (!data || data.length === 0) throw new Error("No products found in the database");
+
+    products = data.map(rowToProduct);
+    console.log("Loaded " + products.length + " products from Supabase.");
+  } catch (error) {
+    // ERROR STATE: tell the customer, then show the saved backup list
+    console.error("Could not load products from Supabase:", error.message);
+    products = backupProducts;
+    showToast("We couldn't reach our live catalogue, so we're showing our saved collection.");
+  }
+
+  showProducts();
+  updateCart();
 }
 
 
@@ -424,9 +511,9 @@ function updateCart() {
     const li = document.createElement("li");
     li.className = "cart-item";
     li.innerHTML = `
-      <img src="${product.image}" alt="">
+      <img src="${escapeHTML(product.image)}" alt="">
       <div class="cart-item-info">
-        <p class="cart-item-name">${product.name}</p>
+        <p class="cart-item-name">${escapeHTML(product.name)}</p>
         <p class="cart-item-price">${formatPrice(product.price)}</p>
         <div class="qty-controls">
           <button type="button" data-action="decrease" data-id="${product.id}" aria-label="Remove one ${product.name}">−</button>
@@ -573,23 +660,53 @@ contactForm.addEventListener("submit", function (event) {
   saveMessage(data);
 });
 
-// Milestone 7: shows a thank-you message.
-// Milestone 10: this function will also save the message to the Supabase "messages" table.
-function saveMessage(data) {
-  console.log("Message ready to save:", data);
-  const firstName = data.full_name.split(" ")[0];
-  showStatus(formStatus, "Thank you, " + firstName + "! Mariam will reply on WhatsApp within 24 hours.", "success");
-  contactForm.reset();
+// saveMessage(): sends the message to the Supabase "messages" table,
+// then shows a thank-you message (or a clear error if it fails)
+async function saveMessage(data) {
+  const sendButton = contactForm.querySelector('button[type="submit"]');
+  sendButton.disabled = true;
+  sendButton.textContent = "Sending…";
+  showStatus(formStatus, "Sending your message…", "info");
+
+  try {
+    if (!supabaseClient) throw new Error("Supabase library did not load");
+
+    const { error } = await supabaseClient.from("messages").insert({
+      full_name: data.full_name,
+      phone: data.phone,
+      email: data.email === "" ? null : data.email,
+      interest: data.interest,
+      message: data.message
+    });
+
+    if (error) throw error;
+
+    const firstName = data.full_name.split(" ")[0];
+    showStatus(formStatus, "Thank you, " + firstName + "! Mariam will reply on WhatsApp within 24 hours.", "success");
+    contactForm.reset();
+  } catch (error) {
+    console.error("Message not saved:", error.message);
+    showStatus(formStatus, "Sorry, your message could not be sent right now. Please try again or chat with us on WhatsApp.", "error");
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Send Message";
+  }
 }
 
 
 /* =========================================================
    12. REVIEWS: check the form, show the review and the average
    ========================================================= */
-let reviews = [];   // Milestone 10 will load these from the Supabase "reviews" table
+let reviews = [];   // filled from the Supabase "reviews" table by loadReviews()
 
 function renderReviews() {
-  if (reviews.length === 0) return;
+  if (reviews.length === 0) {
+    ratingAverage.textContent = "0.0";
+    ratingStars.textContent = "☆☆☆☆☆";
+    ratingCount.textContent = "No reviews yet";
+    reviewsList.innerHTML = '<p class="no-reviews">Bought from Mariam\'s? Be the first to share your experience.</p>';
+    return;
+  }
 
   // Average rating, e.g. 4.7
   let sum = 0;
@@ -652,17 +769,65 @@ reviewForm.addEventListener("submit", function (event) {
   saveReview(review);
 });
 
-// Milestone 10: this will also save the review to the Supabase "reviews" table
-function saveReview(review) {
-  reviews.unshift(review);   // newest first
+// loadReviews(): gets the latest reviews from Supabase (newest first)
+async function loadReviews() {
+  try {
+    if (!supabaseClient) throw new Error("Supabase library did not load");
+
+    const { data, error } = await withTimeout(
+      supabaseClient
+        .from("reviews")
+        .select("customer_name, rating, product_name, comment, created_at")
+        .order("created_at", { ascending: false })
+        .limit(20),
+      4000
+    );
+
+    if (error) throw error;
+    reviews = data || [];
+  } catch (error) {
+    console.error("Could not load reviews:", error.message);
+    ratingCount.textContent = "Reviews are unavailable right now";
+    return;   // keep the message instead of "No reviews yet"
+  }
   renderReviews();
-  showStatus(reviewStatus, "Thank you for your review, " + review.customer_name + "!", "success");
-  reviewForm.reset();
+}
+
+// saveReview(): saves a new review to Supabase, then shows it at the top
+async function saveReview(review) {
+  const submitButton = reviewForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting…";
+
+  try {
+    if (!supabaseClient) throw new Error("Supabase library did not load");
+
+    const { error } = await supabaseClient.from("reviews").insert({
+      customer_name: review.customer_name,
+      rating: review.rating,
+      product_name: review.product_name === "" ? null : review.product_name,
+      comment: review.comment
+    });
+
+    if (error) throw error;
+
+    reviews.unshift(review);   // newest first
+    renderReviews();
+    showStatus(reviewStatus, "Thank you for your review, " + review.customer_name + "!", "success");
+    reviewForm.reset();
+  } catch (error) {
+    console.error("Review not saved:", error.message);
+    showStatus(reviewStatus, "Sorry, your review could not be saved right now. Please try again later.", "error");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Review";
+  }
 }
 
 
 /* =========================================================
    13. START: build the page when it loads
    ========================================================= */
-showProducts();
-updateCart();
+updateCart();      // show any items already in the cart
+loadServices();    // get products from Supabase
+loadReviews();     // get reviews from Supabase

@@ -1090,6 +1090,18 @@ textarea:focus {
   border-radius: var(--radius);
 }
 
+.form-status.info {
+  color: var(--cocoa);
+  background-color: var(--sand);
+  padding: 10px 14px;
+  border-radius: var(--radius);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
 input.invalid,
 textarea.invalid {
   border-color: #A33A2B;
